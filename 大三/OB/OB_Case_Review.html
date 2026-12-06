@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組織行為案例複習</title>
+<style>
+:root{color-scheme:light;--ink:#1c2825;--muted:#485d55;--accent:#195d4b;--paper:#f6f5ee;--card:#fffefa;--line:#d4ded5;--soft:#e7f0e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{width:min(920px,calc(100% - 32px));margin:28px auto 60px}header{border-radius:16px;background:#153b31;color:#fff;padding:clamp(22px,5vw,50px)}h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:0 0 12px}header p{margin:0;color:#e7f0eb}a{color:var(--accent)}button,input{accent-color:var(--accent)}:focus-visible{outline:3px solid #438063;outline-offset:3px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.88rem}nav a{font-weight:650}section{margin-top:24px}h2{font-size:clamp(23px,4vw,30px);line-height:1.25;margin:0 0 12px}p{margin:0 0 12px}.intro,.case,.export{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,3.5vw,30px)}.label,.source{color:var(--muted);font-size:.88rem}.label{font-weight:750;margin-bottom:5px}.lead{font-weight:570}.intro table{width:100%;border-collapse:collapse}.intro th,.intro td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}.intro th{color:var(--accent)}.intro .source{margin:10px 0 0}dl{margin:14px 0}dt{font-weight:750;color:var(--accent);margin-top:9px}dd{margin:0}.practice{margin-top:18px}fieldset{margin:0 0 14px;padding:13px 14px;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fafbf7}fieldset:last-child{margin-bottom:0}legend{float:left;width:100%;padding:0 0 10px;font-weight:700;line-height:1.48}.choices{clear:both;display:grid;gap:6px}.choice{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);padding:6px 8px;border-radius:7px;background:var(--card);cursor:pointer}.choice:has(:checked){background:var(--soft);border-color:#79a48e}.choice input{flex-shrink:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.flag{border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer}.flag span::before{content:"☆"}.flag input:checked+span::before{content:"★"}.flag:has(:checked){background:#fff0c2}.check,button{border:0;border-radius:7px;padding:6px 11px;font:inherit;font-weight:700;background:var(--accent);color:#fff;cursor:pointer}.feedback{background:var(--soft);padding:10px 12px;border-radius:7px}.feedback p,.feedback ul{margin:0}.feedback ul{padding-left:1.2em}.question-status{margin:5px 0;font-size:.9rem;font-weight:650}.question-status:empty{margin:0}.export textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px;display:block;margin:7px 0}.export label{display:block}#copy-status,#progress{font-weight:650;color:var(--accent)}#copy-status{margin:7px 0 0}
+@media print{button,nav,.actions,#submit{display:none}.case,fieldset{break-inside:avoid}main{width:100%;margin:0}.case{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>組織行為案例複習</h1><p>六篇案例整理與 12 題英文情境練習</p></header>
+<nav aria-label="案例索引">
+<a href="#case-1">Diversity &amp; DEI</a>
+<a href="#case-2">Employee Joy</a>
+<a href="#case-3">Wise Empathy</a>
+<a href="#case-4">Global Teams</a>
+<a href="#case-5">Team Conflict</a>
+<a href="#case-6">AI-Managed Teams</a>
+<a href="#submit">作答紀錄</a>
+</nav>
+<section class="intro" aria-labelledby="exam">
+<h2 id="exam">期中案例題怎麼考</h2>
+<p>期中有是非與選擇題。引用指定文章的案例題多採英文五選一，常用新情境檢查你能否把閱讀中的判斷原則用對。下面的練習沿用這個格式。</p>
+<table><thead><tr><th scope="col">期中題型</th><th scope="col">作答時看什麼</th></tr></thead><tbody>
+<tr><td>選最符合文章的做法（第 9、39 題）</td><td>抓出情境限制。第 39 題的摘要沒有寫錯，問題是遺漏少數人提出的重要訊號。</td></tr>
+<tr><td>找最相關的判斷標準（第 34 題）</td><td>看事情會不會影響團隊，以及哪些消息已確認。選項可能都合理，題目要最直接的一個。</td></tr>
+<tr><td>辨識文章概念的邊界（第 45 題）</td><td>看誰保有責任、哪一部分需要協助。請上級釐清決策標準後，原團隊仍繼續解決問題。</td></tr>
+</tbody></table>
+<p class="source">題型依據：期中(4).pdf，第 2、9、11、13 頁。下方題目為依六份閱讀改寫的新情境。</p>
+</section>
+
+<section id="case-1" class="case">
+  <p class="label" lang="en">Diversity &amp; DEI</p>
+  <h2 lang="en">Research: How IT Can Solve Common Problems in DEI Initiatives</h2>
+  <p class="lead">文章比較英國招募公司、美國 AI 招募工具商和一所大學，指出 DEI 要落到可衡量的組織目標、員工發聲和日常流程。</p>
+  <dl><dt>Measure and drive outcomes</dt><dd>IT 把 DEI 指標接到實際目標。英國招募公司把個人資料從審查畫面隱藏，另由不參與審查的人資人員分析代表性。AI 工具商也追蹤錄取者表現，避免只用錄取數來衡量。</dd><dt>Hear everyone’s voice</dt><dd>大學透過線上座談與匿名回饋了解各群體的觀點。招募公司用 Yammer 讓員工談敏感經驗，同時提供互動規則、支援及申訴管道。</dd><dt>Embed DEI in daily practices</dt><dd>把職缺用語檢查、擴大刊登管道與履歷去識別化寫進例行招募流程。案例中同一工具可服務多重目的，作答要看題幹問的是指標、發聲，還是流程。</dd></dl>
+  <p class="source">Diversity.Case 1.pdf · PDF pp. 2–6</p>
+  <div class="practice">
+<fieldset id="question-1" data-key="C">
+  <legend lang="en">1. A recruiting firm wants hiring panels to review applicants without demographic cues while still checking whether hiring outcomes reflect the communities it serves. Which design best follows the article?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q1" value="A"><span lang="en">A. Track only the number of diversity workshops that each panel attends.</span></label><label class="choice"><input type="radio" name="q1" value="B"><span lang="en">B. Display self-reported demographic data next to each résumé and ask reviewers to ignore it.</span></label><label class="choice"><input type="radio" name="q1" value="C"><span lang="en">C. Hide those details from panels and let separate HR analysts track aggregate representation.</span></label><label class="choice"><input type="radio" name="q1" value="D"><span lang="en">D. Stop collecting demographic data and use the total number of applicants as the outcome.</span></label><label class="choice"><input type="radio" name="q1" value="E"><span lang="en">E. Allow applicants to comment anonymously on their interviews.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 1 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 C</strong></p><ul><li><strong>A</strong>　衡量的是活動場次，無法檢查招募代表性。</li><li><strong>B</strong>　審查員仍可看到你原本要遮蔽的資訊。</li><li><strong>C</strong>　同時滿足去識別化審查與追蹤群體層次成果。</li><li><strong>D</strong>　招募總量無法呈現不同群體的代表性。</li><li><strong>E</strong>　可增加發聲機會，但解決不了題目的兩項需求。</li></ul></div>
+</fieldset>
+<fieldset id="question-2" data-key="B">
+  <legend lang="en">2. Employees hesitate to raise sensitive DEI concerns in live meetings. Which action most directly addresses this barrier while managing misuse?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q2" value="A"><span lang="en">A. Add a diversity dashboard showing recruitment outcomes.</span></label><label class="choice"><input type="radio" name="q2" value="B"><span lang="en">B. Provide an anonymous discussion channel with conduct rules and an escalation path.</span></label><label class="choice"><input type="radio" name="q2" value="C"><span lang="en">C. Invite only employees who directly benefited from DEI efforts.</span></label><label class="choice"><input type="radio" name="q2" value="D"><span lang="en">D. Require all concerns to be submitted by name to direct supervisors.</span></label><label class="choice"><input type="radio" name="q2" value="E"><span lang="en">E. Increase the frequency of company-wide training presentations.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 2 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 B</strong></p><ul><li><strong>A</strong>　主要改善結果監測。</li><li><strong>B</strong>　匿名降低發言顧慮，規則和申訴管道處理濫用。</li><li><strong>C</strong>　排除其他觀點，縮小了發聲範圍。</li><li><strong>D</strong>　具名門檻可能使原本猶豫的人更難開口。</li><li><strong>E</strong>　增加宣導頻率，卻沒有提供安全的回饋管道。</li></ul></div>
+</fieldset></div>
+</section>
+
+<section id="case-2" class="case">
+  <p class="label" lang="en">Employee Joy</p>
+  <h2 lang="en">Leaders Underestimate the Value of Employee Joy</h2>
+  <p class="lead">研究團隊把零售員工的工作感受連到實際營運資料，再找出不同群體的需求與工作流程卡點。案例把「員工快不快樂」落到可觀察的工作設計問題。</p>
+  <dl><dt>Reported priorities vs. performance drivers</dt><dd>直接問找工作看什麼，常聽到薪資、福利和工時。案例的關聯分析則凸顯成長、受到重視、有意義的工作、明確發展機會。薪資與排班仍是部分人的需求。</dd><dt>Employee segmentation</dt><dd>八個群體不能只靠年齡或全職、兼職區隔。例如 Seasoned Connectors 多是職涯後段、重視品牌和顧客互動的員工，在案例中銷售表現特別好。</dd><dt>Workflow redesign and co-creation</dt><dd>部分店點員工與顧客互動的工時不到四成。後場、行政和重複工作擠掉員工較有熱情的活動，主管可與員工共同找出應調整的流程。</dd><dt>Evidence and limits</dt><dd>案例中，較享受工作的員工每小時銷售額高約 25%，高喜悅員工較多的門市也有較好的顧客體驗指標。這是案例觀察到的關聯，文中的 5–15% 年銷售提升則是情境推估。</dd></dl>
+  <p class="source">Attitude and Job Satisfaction. Case 2.pdf · PDF pp. 2–8</p>
+  <div class="practice">
+<fieldset id="question-3" data-key="D">
+  <legend lang="en">3. Associates say schedule flexibility matters when accepting a job. Store data show that access to learning and feeling valued are more strongly linked to retention. What is the most defensible interpretation?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q3" value="A"><span lang="en">A. The survey proves that flexibility is the main driver of retention.</span></label><label class="choice"><input type="radio" name="q3" value="B"><span lang="en">B. The company should stop offering flexible schedules.</span></label><label class="choice"><input type="radio" name="q3" value="C"><span lang="en">C. Learning opportunities will produce the same retention gain in every store.</span></label><label class="choice"><input type="radio" name="q3" value="D"><span lang="en">D. Stated hiring priorities and observed retention drivers can differ, so segment employees and compare their experiences with outcomes.</span></label><label class="choice"><input type="radio" name="q3" value="E"><span lang="en">E. Overall satisfaction averages are sufficient to identify each group’s needs.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 3 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 D</strong></p><ul><li><strong>A</strong>　接受工作時自陳的需求與留任關聯不同。</li><li><strong>B</strong>　彈性對部分人仍有價值。</li><li><strong>C</strong>　案例未建立普遍而一致的因果效果。</li><li><strong>D</strong>　同時保留自陳偏好與營運結果，符合文章的方法。</li><li><strong>E</strong>　平均數容易掩蓋不同群體的需求。</li></ul></div>
+</fieldset>
+<fieldset id="question-4" data-key="A">
+  <legend lang="en">4. Customer-facing associates find customer conversations energizing, but their shifts are dominated by manual inventory reporting. Which first step best applies the case?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q4" value="A"><span lang="en">A. Work with associates to simplify reporting, free customer-facing time, and track joy and sales per hour.</span></label><label class="choice"><input type="radio" name="q4" value="B"><span lang="en">B. Create a public ranking based solely on sales per hour.</span></label><label class="choice"><input type="radio" name="q4" value="C"><span lang="en">C. Give all associates the same leadership-development plan.</span></label><label class="choice"><input type="radio" name="q4" value="D"><span lang="en">D. Survey associates more often while keeping their shifts unchanged.</span></label><label class="choice"><input type="radio" name="q4" value="E"><span lang="en">E. Replace customer-facing associates with employees who prefer inventory tasks.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 4 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 A</strong></p><ul><li><strong>A</strong>　改善實際耗用工時的流程，並追蹤員工感受與營運結果。</li><li><strong>B</strong>　排名沒有騰出顧客服務時間。</li><li><strong>C</strong>　忽略群體需求差異，也沒有處理眼前流程。</li><li><strong>D</strong>　增加測量也不會直接減少後場負擔。</li><li><strong>E</strong>　人員替換偏離題幹指出的時間配置問題。</li></ul></div>
+</fieldset></div>
+</section>
+
+<section id="case-3" class="case">
+  <p class="label" lang="en">Wise Empathy</p>
+  <h2 lang="en">How Leaders Can Practice Wise Empathy</h2>
+  <p class="lead">Wise empathy（有判斷力的同理）強調先讀懂情緒再回應。同理可以是一起感受，也可以是理解對方並提供支持。</p>
+  <dl><dt>Caring</dt><dd>員工遇到負面情緒時，表達關心、理解並提供實際支持，同時穩住自己的情緒。跟著對方一起陷入苦惱，可能增加主管的耗竭。</dd><dt>Sharing</dt><dd>員工有好消息時，可以一起感受喜悅並具體肯定成就，把注意力放在員工身上。Sharing 在正向情境可以加強連結。</dd><dt>Five steps</dt><dd>理解情境 → 調節自己並專注對方 → 選 caring 或 sharing → 確認對方實際的感受 → 反思並調整。第四步看員工怎麼接收，不能只從主管的出發點推定效果。</dd></dl>
+  <p class="source">Emotion.Case 1 (1).pdf · PDF pp. 3–8</p>
+  <div class="practice">
+<fieldset id="question-5" data-key="E">
+  <legend lang="en">5. One employee is discouraged after a rejection. Another is proud of a milestone. Which pair of responses best illustrates wise empathy?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q5" value="A"><span lang="en">A. Match the first employee’s distress and respond to the milestone with practical advice only.</span></label><label class="choice"><input type="radio" name="q5" value="B"><span lang="en">B. Give both employees the same encouragement script.</span></label><label class="choice"><input type="radio" name="q5" value="C"><span lang="en">C. Solve the first employee’s problem immediately and keep the second interaction neutral.</span></label><label class="choice"><input type="radio" name="q5" value="D"><span lang="en">D. Tell the first employee about your own similar setback and use the milestone to highlight your leadership.</span></label><label class="choice"><input type="radio" name="q5" value="E"><span lang="en">E. Acknowledge the first employee’s disappointment and ask what support would help, then celebrate the second employee’s achievement with them.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 5 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 E</strong></p><ul><li><strong>A</strong>　負面情境容易過度共感，也錯過正面情境的共同慶祝。</li><li><strong>B</strong>　忽略兩種情緒需要不同回應。</li><li><strong>C</strong>　直接解題可能省略傾聽，對成就的回應也缺少正向共感。</li><li><strong>D</strong>　容易讓主管自己的經驗和成績搶走焦點。</li><li><strong>E</strong>　負面使用 caring，正面使用 sharing。</li></ul></div>
+</fieldset>
+<fieldset id="question-6" data-key="A">
+  <legend lang="en">6. A manager meant to be supportive, but employees rarely say whether her responses actually helped. Which next step most directly tests the effect of her empathy?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q6" value="A"><span lang="en">A. Ask employees privately how specific responses landed and what support they would have preferred.</span></label><label class="choice"><input type="radio" name="q6" value="B"><span lang="en">B. Review whether she intended to be kind during each interaction.</span></label><label class="choice"><input type="radio" name="q6" value="C"><span lang="en">C. Count the number of times she offered help this month.</span></label><label class="choice"><input type="radio" name="q6" value="D"><span lang="en">D. Ask peers to rate the wording of her standard script without hearing from the employees involved.</span></label><label class="choice"><input type="radio" name="q6" value="E"><span lang="en">E. Decide that employees’ silence indicates approval.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 6 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 A</strong></p><ul><li><strong>A</strong>　直接檢查對方怎麼感受，也能用來調整下一次回應。</li><li><strong>B</strong>　只能檢查意圖。</li><li><strong>C</strong>　次數無法反映員工是否感到被理解。</li><li><strong>D</strong>　可改善措辭，但較難判斷當事人的實際感受。</li><li><strong>E</strong>　沉默有多種解釋。</li></ul></div>
+</fieldset></div>
+</section>
+
+<section id="case-4" class="case">
+  <p class="label" lang="en">Global Teams</p>
+  <h2 lang="en">Leading Global Teams Effectively</h2>
+  <p class="lead">Cultural intelligence（文化智商，CQ）是在具體情境中調整領導方式。文章用四種容易直接套用的西方管理習慣，說明如何同時保留管理目的與文化彈性。</p>
+  <dl><dt>Too much autonomy</dt><dd>Everfresh 的 Speak Up 原本讓部分員工以為必須公開挑戰主管。改成可書面、私下或集體提交，仍期待大家提供意見。</dd><dt>Psychological safety</dt><dd>把安全感和 intellectual honesty（誠實提出異議）一起設計。用開放式問題、共同訂定團隊規範，讓成員知道提出不同看法受到期待。</dd><dt>Overemphasis on differences</dt><dd>避免把國籍或群體標籤當作個人行為的答案。練習 perspective-taking（換位思考），同時把團隊拉回 shared goal（共同目標）。</dd><dt>Too much transparency</dt><dd>依對象調整敏感訊息的時機、方式與揭露程度，說清楚必要資訊。遇到重視面子的情境，可先私下處理並用具體行動建立信任。</dd></dl>
+  <p class="source">Values.Case 2 (1).pdf · HBR pp. 113–119</p>
+  <div class="practice">
+<fieldset id="question-7" data-key="B">
+  <legend lang="en">7. A global team’s feedback drive gets few responses because staff interpret it as an expectation to criticize senior leaders publicly. What adjustment best preserves the program’s purpose?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q7" value="A"><span lang="en">A. Keep the public format and ask each employee to challenge a leader once.</span></label><label class="choice"><input type="radio" name="q7" value="B"><span lang="en">B. Keep feedback expected and accept written, private, or group submissions.</span></label><label class="choice"><input type="radio" name="q7" value="C"><span lang="en">C. Ask senior leaders to submit feedback on the employees’ behalf without consulting them.</span></label><label class="choice"><input type="radio" name="q7" value="D"><span lang="en">D. End the program in offices that report discomfort.</span></label><label class="choice"><input type="radio" name="q7" value="E"><span lang="en">E. Make public criticism a criterion for individual recognition.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 7 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 B</strong></p><ul><li><strong>A</strong>　保留了造成顧慮的高壓形式。</li><li><strong>B</strong>　目的仍是讓觀點被聽見，表達形式可以調整。</li><li><strong>C</strong>　失去員工原始觀點。</li><li><strong>D</strong>　移除了回饋機會。</li><li><strong>E</strong>　更強化公開發言的壓力。</li></ul></div>
+</fieldset>
+<fieldset id="question-8" data-key="C">
+  <legend lang="en">8. A polite cross-cultural team discusses only ideas everyone already knows. Several members privately see weaknesses in the plan. Which change best balances psychological safety and intellectual honesty?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q8" value="A"><span lang="en">A. Let the most senior person state the preferred answer before any discussion.</span></label><label class="choice"><input type="radio" name="q8" value="B"><span lang="en">B. Keep all objections private and never bring them back to the team’s decision.</span></label><label class="choice"><input type="radio" name="q8" value="C"><span lang="en">C. Co-create a norm for respectful challenge, invite written input, and ask what the group might be missing.</span></label><label class="choice"><input type="radio" name="q8" value="D"><span lang="en">D. Ban disagreements until everyone reports feeling comfortable.</span></label><label class="choice"><input type="radio" name="q8" value="E"><span lang="en">E. Assign each member an opinion based on their national background.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 8 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 C</strong></p><ul><li><strong>A</strong>　可能讓成員更猶豫提出不同意見。</li><li><strong>B</strong>　降低當下壓力，卻失去共同檢驗方案的機會。</li><li><strong>C</strong>　兼顧多種發聲方式與實質的方案檢討。</li><li><strong>D</strong>　把避免不適放到誠實檢討之前。</li><li><strong>E</strong>　以標籤預測個人，會忽略真正的觀點。</li></ul></div>
+</fieldset></div>
+</section>
+
+<section id="case-5" class="case">
+  <p class="label" lang="en">Team Conflict</p>
+  <h2 lang="en">4 Common Types of Team Conflict — and How to Resolve Them</h2>
+  <p class="lead">先判斷衝突牽涉幾個人，再看是針對任務還是關係。四種模式的差異會改變介入方式。</p>
+  <dl><dt>Solo Dissenter</dt><dd>一人與其餘成員立場不同。用換位思考了解異議成因，必要時一對一談，不要讓多數壓過有用訊號。</dd><dt>Boxing Match</dt><dd>兩人衝突。若是長期人際摩擦，可私下調解或減少不必要的互動。若是文明的任務分歧，可讓兩人比較方案並帶回較好的想法。</dd><dt>Warring Factions</dt><dd>兩個陣營接近勢均力敵。引入其他選項或目標，讓成員找出各自真正重視的條件，再談取捨。表決可能產生贏家，但輸方的執行支持仍是問題。</dd><dt>Blame Game</dt><dd>整隊互相指責。把檢討拉回共同目標與下一次要改進的做法，避免會議只剩追究個人責任。</dd></dl>
+  <p class="source">Case 1 (4)拷貝.pdf · PDF pp. 2–8</p>
+  <div class="practice">
+<fieldset id="question-9" data-key="D">
+  <legend lang="en">9. Two engineers debate competing designs vigorously but respectfully. The rest of the team has not taken sides, and the two engineers have no personal history of friction. What should the team lead do?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q9" value="A"><span lang="en">A. Mediate it as a relationship conflict and reduce contact between the two engineers.</span></label><label class="choice"><input type="radio" name="q9" value="B"><span lang="en">B. Ask the whole team to debrief who was responsible for the disagreement.</span></label><label class="choice"><input type="radio" name="q9" value="C"><span lang="en">C. Add an ally to each side so the two positions have equal support.</span></label><label class="choice"><input type="radio" name="q9" value="D"><span lang="en">D. Give the pair space to test both designs and bring their strongest ideas back to the team.</span></label><label class="choice"><input type="radio" name="q9" value="E"><span lang="en">E. Hold an immediate vote before either design is refined.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 9 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 D</strong></p><ul><li><strong>A</strong>　題幹描述方案分歧，沒有關係摩擦的線索。</li><li><strong>B</strong>　衝突局限在兩人，沒有全隊互責。</li><li><strong>C</strong>　可能把原本可用的雙人討論擴大成派系。</li><li><strong>D</strong>　文明的雙人任務衝突可用來檢驗方案。</li><li><strong>E</strong>　過早結束討論，會失去比較方案的機會。</li></ul></div>
+</fieldset>
+<fieldset id="question-10" data-key="E">
+  <legend lang="en">10. Two equally sized camps are blocking a launch because each will accept only its own proposal. What is the best next step according to the article?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q10" value="A"><span lang="en">A. Put the two existing proposals to an immediate majority vote.</span></label><label class="choice"><input type="radio" name="q10" value="B"><span lang="en">B. Treat one vocal supporter as the sole source of conflict and coach them privately.</span></label><label class="choice"><input type="radio" name="q10" value="C"><span lang="en">C. Ask everyone to identify who first created the split.</span></label><label class="choice"><input type="radio" name="q10" value="D"><span lang="en">D. Let each camp repeat its preferred proposal until one side gives in.</span></label><label class="choice"><input type="radio" name="q10" value="E"><span lang="en">E. Surface each camp’s underlying interests and introduce additional options that allow trade-offs.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 10 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 E</strong></p><ul><li><strong>A</strong>　可能決定勝負，但輸方未必願意支持執行。</li><li><strong>B</strong>　兩個陣營都參與，並非單一異議者。</li><li><strong>C</strong>　會把討論帶回責任追究。</li><li><strong>D</strong>　重申立場容易延續僵局。</li><li><strong>E</strong>　增加行動選項，讓雙方從二選一轉向處理各自需求。</li></ul></div>
+</fieldset></div>
+</section>
+
+<section id="case-6" class="case">
+  <p class="label" lang="en">AI-Managed Teams</p>
+  <h2 lang="en">Research: Leaders Undervalue Creative Work from AI-Managed Teams</h2>
+  <p class="lead">Algorithmic management（演算法管理）指用演算法監督流程、分配任務或評估表現。研究考察的是高階主管怎麼評估這些團隊，以及如何分配創新預算。</p>
+  <dl><dt>Perceived creativity</dt><dd>受試者看到由演算法監督的團隊時，給予較低的創意評價，也分配較少創新預算。這測到的是評價和資源分配，沒有直接測量員工的內在創造力。</dd><dt>Prevalence</dt><dd>第二個實驗比較只有一隊採用和全公司採用，兩種情況下都觀察到偏差。擴大採用範圍沒有消除它。</dd><dt>Augmentation</dt><dd>把 AI 用於例行性工作，讓人保留需要人際判斷或情緒支持的職責，清楚說明 AI 如何補強人。實務可根據工作成果評估創意，減少被管理方式左右。</dd></dl>
+  <p class="source">Case 2 (7)拷貝.pdf · PDF pp. 2–6</p>
+  <div class="practice">
+<fieldset id="question-11" data-key="A">
+  <legend lang="en">11. Two teams present equally strong prototypes. Executives rate the team supervised by an algorithm as less creative and grant it less innovation funding. What inference is best supported by the case?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q11" value="A"><span lang="en">A. The management arrangement can bias evaluations and investment even when the teams’ work is comparable.</span></label><label class="choice"><input type="radio" name="q11" value="B"><span lang="en">B. Algorithmic supervision has demonstrated a reduction in the team’s actual creative ability.</span></label><label class="choice"><input type="radio" name="q11" value="C"><span lang="en">C. The team must have relied on generative AI to produce its prototype.</span></label><label class="choice"><input type="radio" name="q11" value="D"><span lang="en">D. Lower funding caused the team to produce the equally strong prototype.</span></label><label class="choice"><input type="radio" name="q11" value="E"><span lang="en">E. The difference would disappear if every team were supervised by an algorithm.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 11 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 A</strong></p><ul><li><strong>A</strong>　題幹給定成果相當，變化發生在主管評價與分配。</li><li><strong>B</strong>　評價較低無法直接證明能力下降。</li><li><strong>C</strong>　演算法監督和用 AI 生成作品是不同的情況。</li><li><strong>D</strong>　題幹是在看完作品後才分配資源。</li><li><strong>E</strong>　文章第二個實驗並未發現普及後偏差消失。</li></ul></div>
+</fieldset>
+<fieldset id="question-12" data-key="C">
+  <legend lang="en">12. Which implementation best follows the authors’ recommendations when introducing algorithmic management?</legend>
+  <div class="choices"><label class="choice"><input type="radio" name="q12" value="A"><span lang="en">A. Roll it out to one team at a time and rely on gradual adoption to remove bias.</span></label><label class="choice"><input type="radio" name="q12" value="B"><span lang="en">B. Put the algorithm in charge of employee emotional support to ensure consistency.</span></label><label class="choice"><input type="radio" name="q12" value="C"><span lang="en">C. Use AI for routine coordination, keep interpersonal support with people, and explain how the tool strengthens employees’ work.</span></label><label class="choice"><input type="radio" name="q12" value="D"><span lang="en">D. Allocate innovation funds based on whether a team uses a human supervisor.</span></label><label class="choice"><input type="radio" name="q12" value="E"><span lang="en">E. Present AI as the reason the company no longer needs employees’ creative judgment.</span></label></div>
+  <div class="actions">
+    <label class="flag"><input type="checkbox" aria-label="標記第 12 題不確定"><span aria-hidden="true"></span> 不確定</label>
+    <button type="button" class="check">核對本題</button>
+  </div>
+  <p class="question-status" role="status"></p>
+  <div class="feedback" hidden><p><strong>正解 C</strong></p><ul><li><strong>A</strong>　單靠採用範圍或速度不能解決偏差。</li><li><strong>B</strong>　文章建議由人處理這類互動。</li><li><strong>C</strong>　符合 augmentation，並清楚分配人和工具的角色。</li><li><strong>D</strong>　延續用監督方式當成能力捷徑。</li><li><strong>E</strong>　這種定位可能加劇主管對人員能力的低估。</li></ul></div>
+</fieldset></div>
+</section>
+<section class="export" id="submit">
+<h2>作答紀錄</h2>
+<p id="progress" role="status"></p>
+<label for="answers">星號表示不確定。可複製答案貼回對話。</label>
+<textarea id="answers" rows="2" readonly></textarea>
+<button type="button" id="copy">複製答案</button>
+<p id="copy-status" role="status"></p>
+</section>
+<noscript><p>啟用 JavaScript 後可核對答案並產生作答紀錄。</p></noscript>
+</main>
+<script>
+const cards = [...document.querySelectorAll('fieldset')];
+const output = document.getElementById('answers');
+const progress = document.getElementById('progress');
+const copyStatus = document.getElementById('copy-status');
+const storageKey = 'ob-case-review-12-v1';
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]'); } catch {}
+if (!Array.isArray(saved)) saved = [];
+
+function selection(card) {
+  return card.querySelector('input[type=radio]:checked')?.value ?? '-';
+}
+
+function updateAnswers() {
+  const results = cards.map(card => ({
+    choice: selection(card),
+    flag: card.querySelector('input[type=checkbox]').checked
+  }));
+  const answered = results.filter(result => result.choice !== '-').length;
+  const flagged = results.filter(result => result.flag).length;
+  output.value = 'Cases: ' + results.map((result, index) =>
+    `${index + 1}${result.choice}${result.flag ? '*' : ''}`).join(' ');
+  progress.textContent = `已答 ${answered} / ${cards.length} 題，標記不確定 ${flagged} 題。`;
+  copyStatus.textContent = '';
+  try { localStorage.setItem(storageKey, JSON.stringify(results)); } catch {}
+}
+
+cards.forEach((card, index) => {
+  const feedback = card.querySelector('.feedback');
+  const status = card.querySelector('.question-status');
+  const prior = saved[index];
+  if (prior) {
+    const input = [...card.querySelectorAll('input[type=radio]')].find(radio => radio.value === prior.choice);
+    if (input) input.checked = true;
+    card.querySelector('input[type=checkbox]').checked = prior.flag === true;
+  }
+  card.addEventListener('change', event => {
+    if (event.target.type === 'radio') {
+      feedback.hidden = true;
+      status.textContent = '';
+    }
+    updateAnswers();
+  });
+  card.querySelector('.check').addEventListener('click', () => {
+    const choice = selection(card);
+    if (choice === '-') {
+      status.textContent = '請先選一個答案。';
+      return;
+    }
+    status.textContent = choice === card.dataset.key ? `${choice} 答對了。` : `你選了 ${choice}，請看下方解析。`;
+    feedback.hidden = false;
+  });
+});
+updateAnswers();
+
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(output.value);
+    copyStatus.textContent = '已複製，可以貼回對話。';
+  } catch {
+    output.focus();
+    output.select();
+    copyStatus.textContent = '已選取答案，請按 Ctrl+C 或 Command+C 複製。';
+  }
+});
+</script>
+</body>
+</html>
