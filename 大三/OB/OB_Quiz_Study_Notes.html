@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="組織行為 12/07 小考網頁筆記，涵蓋 Ch 1–4 與 Ch 9，附英中名詞、課本圖表與英文練習。">
+  <title>組織行為｜12/07 小考筆記</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #f6f4ec;
+  --panel: #fffefa;
+  --ink: #222e29;
+  --muted: #505d55;
+  --soft: #667268;
+  --green: #1b5746;
+  --forest: #173b32;
+  --line: #d8ddd1;
+  --wash: #e9f1e9;
+  --warm: #fbf1d9;
+  --amber: #7a5016;
+  --header: 64px;
+  --serif: "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --sans: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 18px); }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.78 var(--sans); }
+a { color: var(--green); text-underline-offset: .21em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button[hidden], [hidden] { display: none !important; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #317b66; outline-offset: 4px; }
+p, li, td { overflow-wrap: anywhere; }
+p { margin: 0 0 .95em; }
+.skip { position: fixed; z-index: 20; top: 8px; left: 12px; padding: 9px 14px; background: white; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.wrap { max-width: 1256px; width: calc(100% - 80px); margin-inline: auto; }
+.site-top { position: sticky; top: 0; z-index: 5; height: var(--header); background: #f9f8f2; border-bottom: 1px solid var(--line); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; height: 61px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; color: var(--ink); }
+.brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 8px; background: var(--forest); color: #fff7dc; font: 700 18px Georgia, serif; }
+.search-button { display: inline-flex; align-items: center; gap: 9px; padding: 5px 11px; color: var(--forest); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 700; }
+.search-button:hover { border-color: var(--green); }
+.search-icon { width: 13px; height: 13px; border: 1.8px solid currentColor; border-radius: 50%; position: relative; margin-right: 2px; }
+.search-icon::after { content: ""; position: absolute; bottom: -3px; right: -4px; width: 6px; border-bottom: 1.8px solid; transform: rotate(45deg); }
+kbd { font: 12px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; white-space: nowrap; background: #f6f7ef; }
+.reading-progress { position: absolute; bottom: -1px; height: 3px; width: 100%; }
+.reading-progress div { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #518973; }
+.mobile-nav { display: none; }
+.hero { margin-top: 30px; display: grid; grid-template-columns: 1.23fr .9fr; align-items: center; gap: clamp(28px, 6vw, 82px); padding: clamp(34px, 5vw, 68px); border-radius: 20px; background: var(--forest); color: #f7f5ed; }
+.hero :focus-visible { outline-color: #f5d28d; }
+.hero-label { font: 600 13px/1.45 var(--mono); color: #f0cf8e; letter-spacing: .11em; }
+.hero h1 { margin: 15px 0 19px; font: 800 clamp(38px, 5.5vw, 68px)/1.19 var(--serif); letter-spacing: -.045em; }
+.hero h1 span { display: block; color: #f5d397; }
+.hero-description { max-width: 37em; color: #dce7dd; }
+.scope { font-size: 14px; color: #e4eade; margin-top: 17px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 22px; }
+.button { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; color: var(--forest); background: #f0d49b; border: 1px solid transparent; border-radius: 8px; padding: 9px 16px; }
+.button:hover { background: #fae3b3; }
+.hero-actions > a:not(.button) { color: #e8f0e6; font-size: 14px; }
+.hero-toc { background: #f6f3e8; border-radius: 13px; padding: 16px 24px 12px; color: var(--ink); }
+.hero-toc h2 { margin: 0 0 7px; font-size: 14px; }
+.hero-toc a { display: grid; grid-template-columns: 43px 1fr auto; align-items: center; gap: 10px; padding: 11px 0; text-decoration: none; color: var(--ink); border-top: 1px solid #dce0d3; }
+.hero-toc a:hover .hero-ch-title { text-decoration: underline; color: var(--green); }
+.hero-ch-no { color: var(--green); font: 700 13px var(--mono); }
+.hero-ch-title { font-weight: 800; font-size: 15px; }
+.hero-ch-page { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.layout { display: grid; grid-template-columns: minmax(195px, 226px) minmax(0, 1fr); gap: clamp(26px, 4vw, 62px); align-items: start; margin-top: 43px; }
+.sidebar { position: sticky; top: calc(var(--header) + 22px); max-height: calc(100dvh - var(--header) - 37px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 6px 0; }
+.side-label { color: var(--muted); font-size: 13px; font-weight: 800; margin: 0 0 8px 10px; }
+.sidebar nav + nav { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+.side-link, .topic-link { display: flex; gap: 8px; padding: 7px 9px; border-radius: 7px; font-size: 14px; text-decoration: none; color: var(--muted); line-height: 1.6; }
+.side-link span { color: var(--green); font: 700 12px/1.8 var(--mono); white-space: nowrap; }
+.side-link:hover, .topic-link:hover { color: var(--green); background: #edf0e5; }
+.side-link[aria-current], .topic-link[aria-current] { color: var(--forest); background: #e3ece2; font-weight: 800; }
+.topic-link { font-size: 13px; }
+.topic-list { margin: 0; padding: 0; list-style: none; }
+.chapter { margin-bottom: clamp(44px, 5vw, 72px); }
+.chapter-head { position: relative; border: 1px solid #c9d9cd; border-radius: 15px; padding: clamp(20px, 3.4vw, 40px); background: var(--wash); }
+.chapter-meta { margin: 0 0 .65rem; color: var(--green); font: 700 13px var(--mono); display: flex; flex-wrap: wrap; gap: 5px 14px; }
+.chapter-head h2, .review-head h2 { margin: 0 0 .25rem; font: 800 clamp(28px, 4vw, 46px)/1.25 var(--serif); letter-spacing: -.035em; }
+.chapter-en { margin: 0 0 .75rem; font-weight: 650; color: var(--green); font-size: 15px; }
+.chapter-head p:last-child { max-width: 43em; margin: 0; }
+.topic { margin: 14px 0; border: 1px solid var(--line); border-radius: 13px; padding: clamp(17px, 3vw, 32px); background: var(--panel); }
+.topic h3 { margin: 0 0 .15em; font-size: clamp(20px, 2.6vw, 25px); font-weight: 850; line-height: 1.37; letter-spacing: -.026em; }
+.topic-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; color: var(--green); margin: 0 0 14px; font-size: 13.5px; font-weight: 650; }
+.topic-meta .pages { font: 11.5px/1.8 var(--mono), var(--sans); color: var(--soft); }
+.topic > :last-child { margin-bottom: 0; }
+.topic ul, .topic ol { margin: 0 0 .9rem; padding-left: 1.4em; }
+.topic li { margin: 0 0 .42em; padding-left: .12em; }
+.topic li::marker { color: var(--green); font-weight: 800; }
+.table-scroll { margin: .9rem 0 1rem; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; scrollbar-width: thin; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+:is(th, td) { padding: 9px 12px; text-align: start; vertical-align: top; }
+thead th { background: var(--wash); color: var(--forest); font-weight: 800; }
+tbody th { font-weight: 600; text-align: start; }
+tbody tr > * { border-top: 1px solid #e1e4da; }
+tbody tr:nth-child(even) { background: #f8f8f3; }
+table[data-cols="3"] :is(th, td):first-child { width: 30%; min-width: 8.5rem; }
+table[data-cols="4"] :is(th, td):first-child { width: 24%; }
+table[data-cols="2"] :is(th, td):first-child { width: 30%; }
+table[data-cols="4"] { min-width: 525px; }
+table[data-cols="3"] { min-width: 420px; }
+.callout { border-radius: 5px 9px 9px 5px; margin: 1rem 0; padding: .75rem 1rem; background: var(--warm); border-left: 3px solid #bb8c3b; }
+.callout strong:first-child { color: var(--amber); display: block; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin: .85rem 0; }
+.flow b { background: var(--wash); color: var(--forest); border-radius: 6px; padding: 6px 11px; font-size: 14px; }
+.flow span { color: var(--green); }
+.quiz { border: 1px solid #c9d9cd; border-radius: 13px; background: var(--wash); margin: 16px 0 0; padding: clamp(17px, 2.6vw, 29px); }
+.quiz h3 { font: 800 22px/1.3 var(--serif); margin: 0 0 10px; }
+details { background: var(--panel); border: 1px solid #d2dcd0; border-radius: 7px; }
+details + details { margin-top: 7px; }
+summary { cursor: pointer; padding: 10px 12px; font-weight: 650; font-size: 14px; }
+summary::marker { color: var(--green); }
+summary .kind { display: inline-block; margin-right: 6px; font: 700 11px var(--mono); color: var(--green); }
+.answer { padding: 8px 13px 11px; font-size: 14px; border-top: 1px solid var(--line); }
+.review-head { background: var(--forest); color: #fdfbf0; padding: clamp(21px, 3vw, 39px); border-radius: 14px; }
+.review-head p { margin: .6em 0 0; color: #e0eadf; }
+.review-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.review-cards a { display: block; text-decoration: none; border: 1px solid var(--line); padding: 15px 16px; border-radius: 10px; color: var(--ink); background: var(--panel); }
+.review-cards a:hover { border-color: var(--green); }
+.review-cards b { display: block; color: var(--green); margin-bottom: 4px; }
+.review-cards span { display: block; font-size: 14px; }
+.sources { color: var(--muted); border-top: 1px solid var(--line); margin: 44px 0 64px; padding-top: 18px; font-size: 13px; }
+.sources h2 { font-size: 15px; margin: 0 0 5px; color: var(--ink); }
+.sources ul { margin: 0; padding-left: 1.3em; }
+.top-button { position: fixed; bottom: 20px; right: 20px; z-index: 3; border: 1px solid #c9d6ca; border-radius: 8px; padding: 6px 11px; background: var(--panel); color: var(--green); text-decoration: none; font-size: 13px; font-weight: 750; box-shadow: 0 3px 15px #1d332018; }
+dialog { padding: 0; width: min(660px, calc(100% - 26px)); max-height: min(78dvh, 630px); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); box-shadow: 0 20px 65px #142a3550; }
+dialog::backdrop { background: #12282091; }
+.dialog-head { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 15px; align-items: center; }
+.dialog-head input { min-width: 0; border-radius: 8px; border: 1px solid #a9b8ab; padding: 8px 11px; color: var(--ink); background: #f9faf4; width: 100%; }
+.close { font-size: 14px; background: var(--wash); color: var(--green); border: 1px solid var(--line); padding: 6px 9px; border-radius: 7px; }
+.result-info { padding: 10px 16px 5px; margin: 0; color: var(--muted); font-size: 13px; }
+.result-list { list-style: none; margin: 0; padding: 5px 13px 12px; }
+.result-list a { display: block; text-decoration: none; padding: 9px 10px; border-radius: 6px; color: var(--ink); }
+.result-list a:hover, .result-list a:focus-visible { background: var(--wash); }
+.result-list strong { display: block; color: var(--green); }
+.result-list span { display: block; font-size: 13px; }
+.search-hit { background-color: #fbefd1 !important; transition: background-color .2s; }
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 48px); }
+  .layout { grid-template-columns: 172px minmax(0, 1fr); gap: 22px; }
+  .hero { gap: 26px; }
+  .hero-toc { padding: 13px 16px 10px; }
+  .hero-toc a { gap: 6px; }
+}
+@media (max-width: 720px) {
+  :root { --header: 103px; }
+  .wrap { width: calc(100% - 30px); }
+  .top-inner { height: 56px; }
+  .site-top { height: var(--header); }
+  .mobile-nav { display: flex; overflow-x: auto; gap: 5px; padding: 2px 15px 6px; scrollbar-width: thin; }
+  .mobile-nav a { flex: 0 0 auto; text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; color: var(--muted); }
+  .mobile-nav a[aria-current] { background: var(--wash); font-weight: 800; color: var(--green); }
+  .sidebar { display: none; }
+  .layout { display: block; margin-top: 24px; }
+  .hero { grid-template-columns: 1fr; margin-top: 15px; padding: 24px; border-radius: 14px; }
+  .hero h1 { font-size: clamp(36px, 8.2vw, 54px); }
+  .hero-toc { padding: 11px 15px 6px; }
+  .hero-toc a { padding: 7px 0; }
+  .top-button { bottom: 12px; right: 12px; }
+}
+@media (max-width: 440px) {
+  .search-button kbd { display: none; }
+  .brand { font-size: 14px; }
+  .hero { padding: 19px; }
+  .hero-ch-title { font-size: 13px; }
+  .hero-ch-page { font-size: 11px; }
+  .review-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+@media print {
+  :root { --paper: #fff; --panel: #fff; }
+  .wrap { width: 100%; }
+  .site-top, .sidebar, .hero-actions, .top-button, dialog, .skip, .hero-toc { display: none !important; }
+  .layout, .hero { display: block; }
+  .hero, .review-head { background: none; color: var(--ink); padding: 0; }
+  .hero :is(h1 span, p), .review-head p { color: var(--ink); }
+  .chapter, .topic { border-color: #afb5ad; }
+  .chapter { border: 0; margin-bottom: 20px; }
+  .chapter + .chapter { break-before: page; }
+  .chapter-head, h3, summary, thead { break-after: avoid; }
+  tr, .callout, .review-cards a, details { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  table[data-cols] { min-width: 0; }
+  details > .answer { display: block !important; content-visibility: visible; }
+}
+.quiz-choices { display: grid; gap: 2px; margin: 4px 0 0 19px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.answer-hint { margin-left: 8px; font-size: 11px; font-weight: 700; color: var(--green); white-space: nowrap; }
+details[open] .answer-hint { display: none; }
+@media (max-width: 440px) {
+  .top-inner { gap: 8px; }
+  .brand { gap: 8px; font-size: 13px; white-space: nowrap; }
+  .brand-mark { flex: 0 0 32px; width: 32px; height: 32px; }
+  .search-button { white-space: nowrap; padding-inline: 8px; font-size: 13px; }
+  table[data-cols="2"] { table-layout: fixed; }
+  table[data-cols="2"] :is(th, td):first-child { width: 38%; }
+  table[data-cols="4"] :is(th, td) { min-width: 105px; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至筆記正文</a>
+<header class="site-top">
+  <div class="top-inner wrap">
+    <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true">OB</span>組織行為小考筆記</a>
+    <button type="button" class="search-button" id="open-search" aria-haspopup="dialog" hidden><span class="search-icon" aria-hidden="true"></span>搜尋筆記 <kbd>/</kbd></button>
+  </div>
+  <nav class="mobile-nav" aria-label="章節捷徑"><a data-chapter-link href="#ch1">Ch 1 · 組織行為導論</a>
+<a data-chapter-link href="#ch2">Ch 2 · 組織多元化</a>
+<a data-chapter-link href="#ch3">Ch 3 · 態度與滿意度</a>
+<a data-chapter-link href="#ch4">Ch 4 · 情緒與心情</a>
+<a data-chapter-link href="#ch9">Ch 9 · 群體行為</a>
+<a data-chapter-link href="#review">考前快查</a></nav>
+  <div class="reading-progress" aria-hidden="true"><div></div></div>
+</header>
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div>
+    <p class="hero-label">ORGANIZATIONAL BEHAVIOR · 12/07</p>
+    <h1 id="hero-title">組織行為<span>小考筆記</span></h1>
+    <p class="hero-description">跟著課本順序讀，從英中名詞、職場例子到圖表判讀，讀完每章再做英文題練習。</p>
+    <p class="scope">第一、二、三、四、九單元。第四單元讀至課本 p. 84 的圖前正文，Exhibit 4-4 排除。</p>
+    <div class="hero-actions">
+      <a class="button" href="#ch1">開始讀第一單元 <span aria-hidden="true">↓</span></a>
+      <a href="#review">考前快查</a>
+    </div>
+  </div>
+  <nav class="hero-toc" aria-label="考試範圍">
+    <h2>考試範圍 · 課本頁碼</h2>
+    <a href="#ch1"><span class="hero-ch-no">CH 01</span><span class="hero-ch-title">什麼是組織行為？</span><span class="hero-ch-page">pp. 27–45</span></a>
+<a href="#ch2"><span class="hero-ch-no">CH 02</span><span class="hero-ch-title">組織中的多元化</span><span class="hero-ch-page">pp. 46–62</span></a>
+<a href="#ch3"><span class="hero-ch-no">CH 03</span><span class="hero-ch-title">態度與工作滿意度</span><span class="hero-ch-page">pp. 63–74</span></a>
+<a href="#ch4"><span class="hero-ch-no">CH 04</span><span class="hero-ch-title">情緒與心情</span><span class="hero-ch-page">pp. 75–84</span></a>
+<a href="#ch9"><span class="hero-ch-no">CH 09</span><span class="hero-ch-title">群體行為的基礎</span><span class="hero-ch-page">pp. 163–181</span></a>
+  </nav>
+</section>
+
+<div class="layout wrap">
+  <aside class="sidebar">
+    <nav aria-label="章節">
+      <p class="side-label">章節</p>
+      <a class="side-link" data-chapter-link href="#ch1"><span>CH 01</span>組織行為導論</a>
+<a class="side-link" data-chapter-link href="#ch2"><span>CH 02</span>組織多元化</a>
+<a class="side-link" data-chapter-link href="#ch3"><span>CH 03</span>態度與滿意度</a>
+<a class="side-link" data-chapter-link href="#ch4"><span>CH 04</span>情緒與心情</a>
+<a class="side-link" data-chapter-link href="#ch9"><span>CH 09</span>群體行為</a>
+<a class="side-link" data-chapter-link href="#review">考前快查</a>
+    </nav>
+    <nav id="topic-nav" aria-label="本章小節" hidden>
+      <p class="side-label">本章小節</p>
+      <ul class="topic-list"></ul>
+    </nav>
+  </aside>
+  <main id="main">
+    <article id="ch1" class="chapter" data-number="1" aria-labelledby="title1">
+<header class="chapter-head">
+  <p class="chapter-meta"><span>CHAPTER 01</span><span>pp. 27–45</span></p>
+  <h2 id="title1">什麼是組織行為？</h2>
+  <p class="chapter-en" lang="en">What Is Organizational Behavior?</p>
+  <p>先看個人、群體與組織如何影響職場行為，再用「投入、過程、結果」定位各種考題。</p>
+</header>
+<section class="topic" id="ob-basics" tabindex="-1"><h3>組織行為在研究什麼？</h3><p class="topic-meta"><span lang="en">Organizational Behavior</span><span class="pages">pp. 27–30</span></p>
+<p><strong>Organizational Behavior（OB，組織行為）</strong>研究個人、群體與組織結構如何影響組織內的行為，並把發現用來改善組織效能。常見問題包括員工為什麼離職、團隊如何溝通，以及制度會鼓勵什麼行為。</p>
+<ul><li><strong>Individual（個人）</strong>看人本身，例如動機、知覺、情緒或工作滿意度。</li>
+<li><strong>Group（群體）</strong>看互動，例如領導、團隊規範、衝突與談判。</li>
+<li><strong>Structure（組織結構）</strong>看分工、權責及制度，例如決策權集中在哪裡、部門如何協作。</li>
+<li>人際技能能影響員工關係、留才與工作環境。技術能力可以讓人完成自己的任務，溝通與協作能力則影響其他人能否一起完成任務。</li></ul>
+</section>
+<section class="topic" id="managers" tabindex="-1"><h3>有效管理者與升遷快的管理者</h3><p class="topic-meta"><span lang="en">Effective vs. Successful Managers</span><span class="pages">pp. 29–30</span></p>
+<p>Luthans 等人觀察 450 多位管理者，發現<strong>升遷速度</strong>與<strong>工作績效及部屬反應</strong>是兩種不同的評估標準。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">管理活動</th><th scope="col">內容</th><th scope="col">平均時間占比</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Traditional management（傳統管理）</strong></th><td>決策、規劃、控制</td><td>32%</td><td></td></tr>
+<tr><th scope="row"><strong>Communication（溝通）</strong></th><td>交換日常資訊、處理文書</td><td>29%</td><td></td></tr>
+<tr><th scope="row"><strong>Human resource management（人力資源管理）</strong></th><td>激勵、紀律、處理衝突、招募與訓練</td><td>20%</td><td></td></tr>
+<tr><th scope="row"><strong>Networking（建立人脈）</strong></th><td>社交、組織政治、與外界互動</td><td>19%</td><td></td></tr></tbody></table></div>
+<ul><li><strong>Successful managers（升遷快的管理者）</strong>以升遷速度衡量，研究中 networking 的相對貢獻最大，HR management 最小。</li>
+<li><strong>Effective managers（有效管理者）</strong>以績效質量及部屬滿意度與承諾衡量，communication 的相對貢獻最大，networking 最小。</li></ul>
+<aside class="callout"><strong>判讀題幹</strong>先圈出 promotion speed 或 performance and employee satisfaction，再比對研究結果。表格百分比是平均管理者的時間分配。</aside>
+</section>
+<section class="topic" id="evidence" tabindex="-1"><h3>用證據補足直覺</h3><p class="topic-meta"><span lang="en">Intuition, Systematic Study &amp; EBM</span><span class="pages">pp. 30–33</span></p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">名詞</th><th scope="col">核心意思</th><th scope="col">工作情境</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Intuition（直覺）</strong></th><td>依經驗快速形成的判斷，可能受偏誤影響。</td><td>主管覺得遠距同仁較容易分心。</td><td></td></tr>
+<tr><th scope="row"><strong>Systematic study（系統化研究）</strong></th><td>以科學證據研究變數關係、探究因果並做較準確的預測。</td><td>先界定績效，再檢查遠距頻率與交付品質的關係。</td><td></td></tr>
+<tr><th scope="row"><strong>Evidence-based management（EBM，實證管理）</strong></th><td>用當時最佳可用的科學證據支援管理決策。</td><td>綜合可靠研究與團隊資料，規劃遠距試行並追蹤結果。</td><td></td></tr>
+<tr><th scope="row"><strong>Big data（大數據）／Artificial intelligence（AI，人工智慧）</strong></th><td>大量、多來源的資料可輔助辨識模式，機器學習可從資料學得預測規律。</td><td>例如從人資資料找離職風險訊號，再由人判讀脈絡。</td><td></td></tr></tbody></table></div>
+<p>主管可把直覺當成提出假設的起點。資料品質、隱私與資料裡既有的偏見會影響分析與決策。例如模型用歷史升遷作訓練標籤，可能延續過去的不公平。</p>
+</section>
+<section class="topic" id="disciplines" tabindex="-1"><h3>四大學科如何貢獻 OB</h3><p class="topic-meta"><span lang="en">Exhibit 1-1 · Toward an OB Discipline</span><span class="pages">pp. 33–34</span></p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">學科</th><th scope="col">分析重心</th><th scope="col">課本例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Psychology（心理學）</strong></th><td>個人</td><td>學習、動機、人格、情緒、知覺、工作滿意度、甄選與工作壓力。</td><td></td></tr>
+<tr><th scope="row"><strong>Social psychology（社會心理學）</strong></th><td>群體</td><td>人與人相互影響，涵蓋態度改變、溝通、群體歷程與群體決策。</td><td></td></tr>
+<tr><th scope="row"><strong>Sociology（社會學）</strong></th><td>群體與組織系統</td><td>權力、衝突、群際行為、正式組織理論、組織文化與變革。</td><td></td></tr>
+<tr><th scope="row"><strong>Anthropology（人類學）</strong></th><td>群體與組織系統</td><td>比較價值觀與態度、跨文化分析、組織文化與環境。</td><td></td></tr></tbody></table></div>
+<aside class="callout"><strong>同一現象可以跨學科</strong>心理學可研究個人對同事的態度。社會心理學可追問成員如何互相改變態度，人類學可比較不同文化脈絡的價值觀。</aside>
+</section>
+<section class="topic" id="contingency" tabindex="-1"><h3>情境變數與工作安排</h3><p class="topic-meta"><span lang="en">Contingency Variables · Exhibit 1-2</span><span class="pages">pp. 34–36</span></p>
+<p><strong>Contingency variables（權變變數／情境變數）</strong>是會改變兩個變數關係的條件。例如在例行工作中，自主排班或許提高滿意度。若排班需要多人同步協作，同一安排的成效可能受團隊互賴程度影響。題目把「在某情境下常如此」寫成「在所有情境必然如此」時，要回頭檢查情境條件。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">Exhibit 1-2 的構面</th><th scope="col">在問什麼？</th><th scope="col">代表例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Categories of employment（就業狀態）</strong></th><td>當下處於什麼狀態？</td><td>在職、未充分就業、再就業、失業、創業、退休、求職、停薪休假或遭裁員。</td><td></td></tr>
+<tr><th scope="row"><strong>Types of employment（工作型態）</strong></th><td>用什麼聘僱或工時制度？</td><td>全職、兼職、彈性工時、工作共享、臨時工、獨立承包、實習。</td><td></td></tr>
+<tr><th scope="row"><strong>Places of employment（工作地點）</strong></th><td>在哪裡工作？</td><td>固定辦公桌、共享空間、虛擬辦公、在家。</td><td></td></tr>
+<tr><th scope="row"><strong>Conditions of employment（工作條件）</strong></th><td>聘僱在哪種條件下進行？</td><td>本地聘任、外派、短期派任、跨國出差、持工作簽證、工會身分。</td><td></td></tr>
+<tr><th scope="row"><strong>Compensation for employment（薪酬給付）</strong></th><td>獲得什麼報酬？</td><td>薪資、時薪、加班費、獎金、合約給付、休假、福利。</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="challenges" tabindex="-1"><h3>現代職場的管理挑戰</h3><p class="topic-meta"><span lang="en">Challenges and Opportunities for OB</span><span class="pages">pp. 36–39</span></p>
+<ul><li><strong>Globalization（全球化）</strong>讓不同國家的人、組織和供應鏈更互賴。跨國派任與遠距協作要處理文化、法規與溝通方式差異。</li>
+<li><strong>Workforce demographics（勞動力人口結構）</strong>關注年齡、參與勞動市場等組成變動，例如高齡化如何改變訓練與留才需求。</li>
+<li><strong>Workforce diversity（勞動力多元化）</strong>著眼於同一組織內的人有哪些差異，以及如何讓不同成員都能參與並發揮能力。</li>
+<li><strong>Social media（社群媒體）</strong>可支援雇主品牌、招募與交流，也會帶來公平、隱私、資訊使用和工作生活界線等議題。</li>
+<li><strong>Employee well-being（員工福祉）</strong>涵蓋工作與生活壓力、健康及工作安排。彈性工作可能讓員工更方便，也可能延長隨時在線的時間。</li>
+<li><strong>Positive organizational scholarship（POS，正向組織學術研究）</strong>研究組織如何運用人的優勢，培養活力、韌性與良好表現。第三章的 POS 則是 Perceived Organizational Support，作答時要看全名。</li>
+<li><strong>Ethical dilemmas and ethical choices（倫理兩難與倫理抉擇）</strong>發生於行動的道德界線難定時。主管可用制度、訓練與自身示範塑造 <strong>ethical climate（倫理氣候）</strong>。</li></ul>
+</section>
+<section class="topic" id="ob-model" tabindex="-1"><h3>組織行為基本模型</h3><p class="topic-meta"><span lang="en">Exhibit 1-3 · A Basic OB Model</span><span class="pages">pp. 39–43</span></p>
+<div class="flow"><b>Inputs 投入</b><span aria-hidden="true">→</span><b>Processes 過程</b><span aria-hidden="true">→</span><b>Outcomes 結果</b></div>
+<p><strong>Inputs（投入）</strong>是起始條件，<strong>Processes（過程）</strong>是各層級採取的行動或互動，<strong>Outcomes（結果）</strong>是要解釋或預測的變數。結果亦可回頭改變後續投入，例如離職改變團隊成員組成。</p>
+<div class="table-scroll"><table data-cols="5"><thead><tr><th scope="col">層次</th><th scope="col">Inputs（投入）</th><th scope="col">Processes（過程）</th><th scope="col">Outcomes（結果）</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Individual level（個人層次）</strong></th><td>多元背景、人格、價值觀</td><td>情緒與心情、動機、知覺、決策</td><td>態度與壓力、任務績效、公民行為、撤離行為</td><td></td></tr>
+<tr><th scope="row"><strong>Group level（群體層次）</strong></th><td>群體結構、角色、團隊責任</td><td>溝通、領導、權力與政治、衝突與談判</td><td>群體凝聚力、群體運作</td><td></td></tr>
+<tr><th scope="row"><strong>Organizational level（組織層次）</strong></th><td>結構、文化</td><td>人力資源管理、變革做法</td><td>生產力、存續</td><td></td></tr></tbody></table></div>
+<ul><li><strong>Attitudes（態度）</strong>是對人事物的評價。<strong>Stress（壓力）</strong>是面對需求、限制或機會時的心理歷程。</li>
+<li><strong>Task performance（任務績效）</strong>看職務核心任務的完成品質與數量。<strong>Organizational citizenship behavior（OCB，組織公民行為）</strong>是正式職責之外、能促進工作環境運作的自願行為，例如主動協助新同事。</li>
+<li><strong>Withdrawal behavior（撤離行為）</strong>讓員工與工作或組織拉開距離，例如遲到、缺勤、離職。</li>
+<li><strong>Group cohesion（群體凝聚力）</strong>看成員是否願意合作、留在群體。<strong>Group functioning（群體運作）</strong>看群體工作成果的質與量。</li>
+<li><strong>Productivity（生產力）</strong>同時涉及 <strong>effectiveness（效能，達成目標）</strong>與 <strong>efficiency（效率，以較少投入取得產出）</strong>。<strong>Survival（存續）</strong>關注組織能否在長期競爭與變動中繼續運作。</li></ul>
+</section>
+<section class="topic" id="employability" tabindex="-1"><h3>五種跨科系就業技能</h3><p class="topic-meta"><span lang="en">Employability Skills Matrix</span><span class="pages">pp. 43–45</span></p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">技能</th><th scope="col">能力與課本矩陣位置</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Critical thinking（批判思考）</strong></th><td>界定問題、評估證據、形成判斷。Part 4、5。</td><td></td></tr>
+<tr><th scope="row"><strong>Communication（溝通）</strong></th><td>使用口語、書面、非語言技巧和科技，傾聽並評估溝通效果。Part 1、2、3、5。</td><td></td></tr>
+<tr><th scope="row"><strong>Collaboration（協作）</strong></th><td>透過對話、協商與相互依賴完成共同成果。Part 1、2、5。</td><td></td></tr>
+<tr><th scope="row"><strong>Knowledge application and analysis（知識應用與分析）</strong></th><td>把學到的概念遷移到另一個情境。Part 2、4、5。</td><td></td></tr>
+<tr><th scope="row"><strong>Social responsibility（社會責任）</strong></th><td>以商業倫理與企業社會責任檢視個人及組織行為。Part 3、5。</td><td></td></tr></tbody></table></div>
+</section>
+<section class="quiz" aria-labelledby="quiz1">
+<h3 id="quiz1">英文題型練習</h3>
+<details><summary><span class="kind">T/F</span>In Luthans’s study, networking made the largest relative contribution to managerial effectiveness.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>False.</strong> Networking 對升遷速度的相對貢獻最大，communication 對管理效能的相對貢獻最大。</div></details>
+<details><summary><span class="kind">MC</span>Which is a group-level outcome?<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Group structure</span><span>B. Communication</span><span>C. Group cohesion</span><span>D. Survival</span></span></summary><div class="answer"><strong>C. Group cohesion.</strong> A 是群體投入，B 是群體過程，D 是組織層次結果。</div></details>
+<details><summary><span class="kind">T/F</span>A contingency variable can change the relationship between an organizational practice and an employee outcome.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>True.</strong> 同一做法的效果會隨情境而變，例如工作任務性質會影響遠距安排的成效。</div></details>
+</section>
+</article>
+<article id="ch2" class="chapter" data-number="2" aria-labelledby="title2">
+<header class="chapter-head">
+  <p class="chapter-meta"><span>CHAPTER 02</span><span>pp. 46–62</span></p>
+  <h2 id="title2">組織中的多元化</h2>
+  <p class="chapter-en" lang="en">Diversity in Organizations</p>
+  <p>從看得到與互動後才知道的差異開始，接著辨識歧視型態、工作能力與多元化管理。</p>
+</header>
+<section class="topic" id="diversity-levels" tabindex="-1"><h3>多元化的兩個層次</h3><p class="topic-meta"><span lang="en">Surface-Level &amp; Deep-Level Diversity</span><span class="pages">pp. 46–48</span></p>
+<p><strong>Diversity（多元化）</strong>涵蓋人與人之間可見和較難看見的差異。課本以勞動人口的性別、年齡與族裔組成變動說明管理者需要公平地接觸、甄選與留住不同背景的人。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">概念</th><th scope="col">判斷方式</th><th scope="col">例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Surface-level diversity（表層多元）</strong></th><td>初見時較容易察覺的人口特徵，可能引發對彼此的快速歸類。</td><td>年齡、性別、種族與族裔等。</td><td></td></tr>
+<tr><th scope="row"><strong>Deep-level diversity（深層多元）</strong></th><td>互動一段時間後才逐漸了解的心理與行事差異。</td><td>價值觀、人格、工作偏好。</td><td></td></tr>
+<tr><th scope="row"><strong>Biographical characteristics（個人背景特徵）</strong></th><td>相對客觀，可從人事資料取得的特徵。</td><td>年齡、性別、種族與年資等，通常反映表層多元。</td><td></td></tr></tbody></table></div>
+<p>剛分組時，成員可能先依外顯特徵判斷彼此。分工做過幾次後，能否準時交付、如何面對爭議與對品質的要求，會提供更具體的相似性資訊。不同特徵的可見性會依情境改變，有些身心障礙在外觀上難以辨識。</p>
+</section>
+<section class="topic" id="discrimination" tabindex="-1"><h3>從刻板印象到差別待遇</h3><p class="topic-meta"><span lang="en">Stereotyping &amp; Discrimination · Exhibit 2-1</span><span class="pages">pp. 48–51</span></p>
+<ul><li><strong>Stereotyping（刻板印象）</strong>根據群體身分推斷個人的能力或特質。例如看到年齡就認定員工學不會新軟體。</li>
+<li><strong>Stereotype threat（刻板印象威脅）</strong>是擔心自己的表現會印證他人對所屬群體的負面印象，可能增加認知負擔或焦慮並影響表現。透明客觀的評量、強調可成長的能力及適當的角色典範可以減輕威脅。</li>
+<li><strong>Discrimination（歧視／差別待遇）</strong>廣義上指留意差異，本章關注 <strong>unfair discrimination（不公平歧視）</strong>，也就是根據群體刻板印象給個人不公平待遇。它可能造成較低績效、較少公民行為、更多衝突與離職。</li></ul>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">Exhibit 2-1</th><th scope="col">判斷線索</th><th scope="col">例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Discriminatory policies or practices（歧視性政策或做法）</strong></th><td>透過組織政策或實務剝奪平等機會或報酬。</td><td>裁員時制度性鎖定特定年齡員工。</td><td></td></tr>
+<tr><th scope="row"><strong>Sexual harassment（性騷擾）</strong></th><td>不受歡迎的性言語、肢體行為或暗示，造成冒犯或敵意環境。</td><td>在會議中持續對同事做帶有性意味的評論。</td><td></td></tr>
+<tr><th scope="row"><strong>Intimidation（恐嚇）</strong></th><td>對特定群體的公開威脅或霸凌。</td><td>用威脅訊息逼同事離開工作區。</td><td></td></tr>
+<tr><th scope="row"><strong>Mockery and insults（嘲弄與侮辱）</strong></th><td>帶有負面刻板印象的笑話或貶抑。</td><td>用族裔身分當作反覆取笑的素材。</td><td></td></tr>
+<tr><th scope="row"><strong>Exclusion（排擠）</strong></th><td>被排除在工作機會、社交、討論或指導關係外，也可能無意發生。</td><td>把某些人排除在交換升遷資訊的非正式聚會外。</td><td></td></tr>
+<tr><th scope="row"><strong>Incivility（無禮）</strong></th><td>言行缺乏尊重，例如打斷發言、以攻擊態度對待或忽略意見。</td><td>會議中打斷同事的報告並無視其意見。</td><td></td></tr></tbody></table></div>
+<aside class="callout"><strong>題幹看「少了什麼」</strong>進不了討論或拿不到導師資源，是 exclusion 的線索。已經在會議裡，說話卻一直被打斷，是 incivility 的線索。</aside>
+</section>
+<section class="topic" id="biographical" tabindex="-1"><h3>個人背景差異與職場表現</h3><p class="topic-meta"><span lang="en">Age, Gender, Race, Ethnicity &amp; Disabilities</span><span class="pages">pp. 49–54</span></p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">特徵</th><th scope="col">課本重點</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Age（年齡）</strong></th><td>年長可能伴隨經驗與較低離職率。現有證據沒有支持年齡增加必然降低工作績效。區分可避免缺勤與因健康等因素造成的不可避免缺勤。課本另提到年齡與工作滿意度的關係會依職務而變。</td><td></td></tr>
+<tr><th scope="row"><strong>Gender（性別）</strong></th><td>解題、分析、動機、社交或學習能力的多數差異不足以支持以性別判斷個人績效。甄選、薪酬及升遷仍可能受到性別偏見影響。</td><td></td></tr>
+<tr><th scope="row"><strong>Race（種族）／Ethnicity（族裔）</strong></th><td>前者著重人們用來認同自我與他人的種族分類，後者還涉及共同文化特徵。甄選、考績與職涯機會可能受偏見影響。</td><td></td></tr>
+<tr><th scope="row"><strong>Disabilities（身心障礙）</strong></th><td>障礙對工作表現的影響取決於個人能力、職務要求與適當的調整。應以實際工作能力為評估依據。</td><td></td></tr>
+<tr><th scope="row"><strong>Hidden disabilities（隱性障礙）</strong></th><td>慢性病、學習障礙及某些心理健康狀況可能不易察覺。員工可能顧慮污名，也可能需要說明需求以取得工作調整。</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="identities" tabindex="-1"><h3>宗教、性傾向與文化認同</h3><p class="topic-meta"><span lang="en">Other Differentiating Characteristics</span><span class="pages">pp. 54–56</span></p>
+<ul><li><strong>Religion（宗教）</strong>可能影響服飾、飲食、祈禱及工作時段需求。明確溝通和彈性工作安排有助減少歧視與誤解。</li>
+<li><strong>Sexual orientation（性傾向）</strong>關乎情感或性吸引對象，<strong>gender identity（性別認同）</strong>關乎個人認同的性別。包容性制度能影響員工是否願意揭露身分、是否感到安全以及是否能公平使用福利。</li>
+<li><strong>Cultural identity（文化認同）</strong>反映個人對某文化群體、價值觀及習俗的連結。跨文化場域可允許成員維持重要文化認同，同時了解共同工作方式。</li></ul>
+</section>
+<section class="topic" id="intellectual" tabindex="-1"><h3>七種認知能力</h3><p class="topic-meta"><span lang="en">Exhibit 2-2 · Intellectual Abilities</span><span class="pages">pp. 57–59</span></p>
+<p><strong>Ability（能力）</strong>是目前執行工作任務的能力，分為 <strong>intellectual abilities（認知能力）</strong>與 <strong>physical abilities（體能）</strong>。七種認知能力常正相關，<strong>general mental ability（GMA，一般心智能力）</strong>指它們共享的一般因素。工作越複雜，認知能力往往越能預測績效。課本用 <strong>Wonderlic</strong> 說明短時間認知測驗可補充甄選資訊。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">認知能力</th><th scope="col">判斷線索</th><th scope="col">工作例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Number aptitude（數字能力）</strong></th><td>快速、準確地運算。</td><td>算商品的銷售稅。</td><td></td></tr>
+<tr><th scope="row"><strong>Verbal comprehension（語文理解）</strong></th><td>理解讀到、聽到的內容與字詞關係。</td><td>看懂招募規章。</td><td></td></tr>
+<tr><th scope="row"><strong>Perceptual speed（知覺速度）</strong></th><td>快速辨認視覺相似與差異。</td><td>從外觀找出產品瑕疵。</td><td></td></tr>
+<tr><th scope="row"><strong>Inductive reasoning（歸納推理）</strong></th><td>從個別資訊找出規律。</td><td>用數期資料找銷售趨勢。</td><td></td></tr>
+<tr><th scope="row"><strong>Deductive reasoning（演繹推理）</strong></th><td>運用前提或規則，判斷其邏輯含意。</td><td>用既定審核條件判斷方案是否符合要求。</td><td></td></tr>
+<tr><th scope="row"><strong>Spatial visualization（空間視覺化）</strong></th><td>在腦中想像物體改變方向或位置。</td><td>想像辦公室家具換位置的結果。</td><td></td></tr>
+<tr><th scope="row"><strong>Memory（記憶）</strong></th><td>保留並回想經驗或資訊。</td><td>記得客戶姓名。</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="physical" tabindex="-1"><h3>九種體能與工作適配</h3><p class="topic-meta"><span lang="en">Exhibit 2-3 · Physical Abilities</span><span class="pages">pp. 59–60</span></p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">分類</th><th scope="col">體能與關鍵線索</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Strength factors（力量，4 項）</strong></th><td><strong>Dynamic strength（動態力量）</strong>持續或反覆出力。<strong>Trunk strength（軀幹力量）</strong>使用軀幹、尤其腹部肌群出力。<strong>Static strength（靜態力量）</strong>對外物施力。<strong>Explosive strength（爆發力）</strong>在一次或數次動作內釋放最大能量。</td><td></td></tr>
+<tr><th scope="row"><strong>Flexibility factors（柔軟度，2 項）</strong></th><td><strong>Extent flexibility（幅度柔軟度）</strong>著重軀幹與背部可伸展範圍。<strong>Dynamic flexibility（動態柔軟度）</strong>著重快速反覆屈伸。</td><td></td></tr>
+<tr><th scope="row"><strong>Other factors（其他，3 項）</strong></th><td><strong>Body coordination（身體協調）</strong>同步協調不同部位。<strong>Balance（平衡）</strong>受外力時維持平衡。<strong>Stamina（耐力）</strong>長時間持續用力。</td><td></td></tr></tbody></table></div>
+<p>工作需求不同，重要的體能也不同。例如連續搬運要長時間出力，瞬間跳躍需要爆發力。</p>
+</section>
+<section class="topic" id="diversity-management" tabindex="-1"><h3>如何管理多元化</h3><p class="topic-meta"><span lang="en">Diversity Management &amp; Faultlines</span><span class="pages">pp. 60–62</span></p>
+<p><strong>Diversity management（多元化管理）</strong>是一組讓所有成員更理解、尊重彼此需求及差異的做法。</p>
+<ul><li><strong>Attracting and selecting diverse employees（招募與甄選多元員工）</strong>可從代表性不足的群體增加招募接觸，並用一致、明確、與工作相關的標準甄選。招募材料若呈現多元成員能擔任各層級職位，能傳達歸屬訊號。</li>
+<li><strong>Diversity in groups（群體多元）</strong>的價值視差異類型與任務而變。專業知識互補可填補技能缺口，共同合作意願有助整合不同觀點。多元成員如果在數個特徵上剛好分成相同陣營，可能形成 <strong>faultlines（斷層線）</strong>。第九章會再用分組案例解釋。</li>
+<li><strong>Diversity programs（多元化方案）</strong>可包含平等就業機會與公平待遇、了解多元員工如何服務多元顧客，以及用個人發展制度發掘每個人的技能和觀點。跨國方案可維持共通原則並調整在地做法。</li></ul>
+</section>
+<section class="quiz" aria-labelledby="quiz2">
+<h3 id="quiz2">英文題型練習</h3>
+<details><summary><span class="kind">MC</span>An employee worries that a mistake will confirm a negative stereotype about their group.<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Incivility</span><span>B. Stereotype threat</span><span>C. Exclusion</span><span>D. Deep-level diversity</span></span></summary><div class="answer"><strong>B. Stereotype threat.</strong> 線索是擔心自己的表現印證群體刻板印象。</div></details>
+<details><summary><span class="kind">MC</span>An analyst finds a general demand pattern from several past observations.<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Deductive reasoning</span><span>B. Perceptual speed</span><span>C. Inductive reasoning</span><span>D. Spatial visualization</span></span></summary><div class="answer"><strong>C. Inductive reasoning.</strong> 題目從數個觀察找出一般規律。</div></details>
+<details><summary><span class="kind">T/F</span>Exclusion can occur unintentionally.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>True.</strong> 有人可能在無意間被排除於工作機會、討論、社交或非正式指導之外。</div></details>
+</section>
+</article>
+<article id="ch3" class="chapter" data-number="3" aria-labelledby="title3">
+<header class="chapter-head">
+  <p class="chapter-meta"><span>CHAPTER 03</span><span>pp. 63–74</span></p>
+  <h2 id="title3">態度與工作滿意度</h2>
+  <p class="chapter-en" lang="en">Attitudes and Job Satisfaction</p>
+  <p>分清楚態度的三個成分、主要工作態度，以及工作不滿意時的四種反應。</p>
+</header>
+<section class="topic" id="attitude-abc" tabindex="-1"><h3>態度的三個成分</h3><p class="topic-meta"><span lang="en">Exhibit 3-1 · Cognitive, Affective &amp; Behavioral</span><span class="pages">pp. 63–64</span></p>
+<p><strong>Attitudes（態度）</strong>是對某個人、物件或事件的評價。三個成分常互相影響，題目可以用「想法、感受、行動意向」判斷。例如主管把升遷給了資歷較少的同事，你可能先產生不公平的看法、感到不滿，接著打算找新工作。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">成分</th><th scope="col">辨識方式</th><th scope="col">例句</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Cognitive component（認知成分）</strong></th><td>我相信什麼？屬於看法或信念。</td><td>I believe the promotion decision was unfair.</td><td></td></tr>
+<tr><th scope="row"><strong>Affective component（情感成分）</strong></th><td>我感受到什麼？屬於情緒或感受。</td><td>I feel angry about the decision.</td><td></td></tr>
+<tr><th scope="row"><strong>Behavioral component（行為成分）</strong></th><td>我打算怎麼做？著重行動意向。</td><td>I intend to look for another job.</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="attitude-behavior" tabindex="-1"><h3>態度何時能預測行為？</h3><p class="topic-meta"><span lang="en">Attitudes, Behavior &amp; Cognitive Dissonance</span><span class="pages">pp. 64–65</span></p>
+<p>態度與行為連結會受五個條件影響。<strong>Importance（重要性）</strong>越高、<strong>correspondence（對應程度）</strong>越精準、<strong>accessibility（可提取性）</strong>越高，以及有<strong>direct experience（直接經驗）</strong>時，態度通常更能預測行為。強烈的 <strong>social pressures（社會壓力）</strong>會增加態度與行為不一致的可能。例如覺得工作流程有問題，卻因團隊不容質疑而沉默。</p>
+<p><strong>Cognitive dissonance（認知失調）</strong>是兩種態度彼此不相容，或態度和行為不一致所產生的張力。人可能改變行動、調整立場，或替不一致找理由。例如重視排班公平的主管一直優先照顧熟人，可能改用透明排班方式，也可能說服自己「臨時狀況可以例外」。</p>
+<ul><li>越重視衝突的內容、越相信自己能控制相關因素，就越有動機消除失調。</li>
+<li>不一致行為若伴隨較高 <strong>rewards（報酬）</strong>，報酬可以緩和心理張力。行為也可能反過來改變態度。</li></ul>
+</section>
+<section class="topic" id="job-attitudes" tabindex="-1"><h3>主要工作態度與相關概念</h3><p class="topic-meta"><span lang="en">Job Attitudes</span><span class="pages">pp. 65–68</span></p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">概念</th><th scope="col">關鍵判斷</th><th scope="col">例句</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Job satisfaction（工作滿意度）</strong></th><td>評估工作各面向後產生的正向感受。</td><td>「這份工作讓我感到滿意。」</td><td></td></tr>
+<tr><th scope="row"><strong>Job involvement（工作投入）</strong></th><td>心理上對工作的認同、主動參與，並以表現衡量部分自我價值。</td><td>「這份工作做得好不好，對我怎麼看自己很重要。」</td><td></td></tr>
+<tr><th scope="row"><strong>Psychological empowerment（心理賦權）</strong></th><td>覺得工作有意義、自己有勝任力、有自主權，也能影響工作環境。</td><td>「這件事值得做，我有能力自主做法，結果也會受到我的影響。」</td><td></td></tr>
+<tr><th scope="row"><strong>Organizational commitment（組織承諾）</strong></th><td>認同組織及其目標，想維持成員身分。</td><td>「雖然最近對職務不滿意，我仍想留在這間公司。」</td><td></td></tr>
+<tr><th scope="row"><strong>Perceived organizational support（POS，知覺組織支持）</strong></th><td>員工相信組織重視貢獻並照顧福祉的程度。</td><td>「公司肯定我的努力，也在意我的身心狀況。」</td><td></td></tr>
+<tr><th scope="row"><strong>Employee engagement（員工敬業度）</strong></th><td>對工作的熱忱和投入精力的程度。</td><td>「我帶著熱情和心力做這份工作。」</td><td></td></tr></tbody></table></div>
+<p><strong>Organizational identification（組織認同）</strong>指用組織的特質來定義自己，可能影響上述各種工作態度。公平報酬、有發言機會和主管支持通常有助 POS，關係也受 <strong>power distance（權力距離）</strong>等文化脈絡影響。權力距離反映社會對權力分配不均的接受程度。</p>
+</section>
+<section class="topic" id="satisfaction-measure" tabindex="-1"><h3>如何量工作滿意度？</h3><p class="topic-meta"><span lang="en">Measurement · Exhibits 3-2 &amp; 3-3</span><span class="pages">pp. 68–70</span></p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">方式</th><th scope="col">怎麼做？</th><th scope="col">何時好用？</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Single global rating（單一整體評分）</strong></th><td>直接給工作整體滿意度一個分數。</td><td>快速取得整體感受。</td><td></td></tr>
+<tr><th scope="row"><strong>Summation of job facets（工作構面加總）</strong></th><td>分別評估工作本身、技能要求、主管、薪資、升遷、文化、同事等，再加總。</td><td>定位問題究竟出在哪個構面。</td><td></td></tr></tbody></table></div>
+<p>課本指出兩者都能有良好效度。Exhibit 3-2 中，整體最高，其次是主管、工作本身、同事，再來是升遷和薪資。因題項和衡量方式不同，<strong>Overall（整體）</strong>那根柱是獨立的整體指標，由整體評分的題項直接取得。</p>
+<p>Exhibit 3-3 根據 <strong>2017 World Happiness Report</strong>，呈現 20 個大型經濟體的工作滿意度。圖中均超過 70%，荷蘭 93.8%、瑞士 93.7%、加拿大 90.5%。美國為 85.3%，末三位是印尼 73.3%、印度 71.5%、中國 71.4%。這些數值屬於圖表樣本與調查期間。</p>
+</section>
+<section class="topic" id="satisfaction-causes" tabindex="-1"><h3>滿意度從哪裡來？</h3><p class="topic-meta"><span lang="en">Causes of Job Satisfaction</span><span class="pages">pp. 70–71</span></p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">成因</th><th scope="col">如何影響</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Job conditions（工作條件）</strong></th><td>工作本身的內在性質、人際互動、主管支持與監督方式都是重要因素。</td><td></td></tr>
+<tr><th scope="row"><strong>Personality（人格）</strong></th><td><strong>Core self-evaluation（CSE，核心自我評價）</strong>涉及對自我價值與基本能力的信念。正向 CSE 者通常較滿意。</td><td></td></tr>
+<tr><th scope="row"><strong>Pay（薪酬）</strong></th><td>與滿意及幸福有關。生活達到一定舒適水準後，額外薪酬和滿意度的關係可能較弱。</td><td></td></tr>
+<tr><th scope="row"><strong>Corporate social responsibility（CSR，企業社會責任）</strong></th><td>組織自發採取超越法律要求、對社會或環境有利的行動。當措施和員工價值觀契合且持續落實，有機會增加滿意感。</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="satisfaction-outcomes" tabindex="-1"><h3>滿意的員工與工作成果</h3><p class="topic-meta"><span lang="en">Outcomes of Job Satisfaction</span><span class="pages">pp. 71–72</span></p>
+<ul><li><strong>Job performance（工作績效）</strong>與滿意度通常正相關，組織單位中較滿意的員工也常帶來較高表現。題目若直接推論單向且必然的因果，超過課本支持的程度。</li>
+<li><strong>Organizational citizenship behavior（OCB，組織公民行為）</strong>如主動協助同事。滿意的員工通常較可能做出此類行為，公平感與主管支持也有影響。</li>
+<li><strong>Customer satisfaction（顧客滿意度）</strong>在服務工作中與員工滿意有關。友善與良好服務有助顧客滿意及忠誠。</li>
+<li><strong>Life satisfaction（生活滿意度）</strong>與工作滿意度可能互相影響。</li></ul>
+</section>
+<section class="topic" id="evln" tabindex="-1"><h3>不滿意時的四種反應</h3><p class="topic-meta"><span lang="en">EVLN, CWB &amp; Turnover</span><span class="pages">pp. 72–74</span></p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">反應維度</th><th scope="col">Constructive（建設性）</th><th scope="col">Destructive（破壞性）</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Active（主動）</strong></th><td><strong>Voice（建言）</strong>包含找主管討論或提出改善建議。</td><td><strong>Exit（離開）</strong>包含尋找新工作或申請離職。</td><td></td></tr>
+<tr><th scope="row"><strong>Passive（被動）</strong></th><td><strong>Loyalty（忠誠）</strong>是仍相信組織會處理，樂觀等待改善。</td><td><strong>Neglect（忽視）</strong>會表現為減少努力、遲到、缺勤或錯誤增加。</td><td></td></tr></tbody></table></div>
+<p><strong>Counterproductive work behavior（CWB，反生產工作行為）</strong>包括偷竊、攻擊同事、怠工等損害組織或成員的行為。不滿可能導致不同形式的反應，只處理遲到這類表象，有可能錯過根源，例如管理不公平。</p>
+<ul><li><strong>Absenteeism（缺勤）</strong>通常與滿意度負相關，關係偏弱。</li>
+<li><strong>Turnover（離職）</strong>與滿意度的關係比缺勤更強。持續下降的滿意度是離職意圖的重要線索，外部機會、同事相繼離職與人力資本也會影響是否離職。<strong>Embeddedness（工作嵌入性）</strong>表示和職場人員或群體的連結，可能降低離開的意願。</li>
+<li>主管容易高估員工滿意度。可用匿名調查、分構面資料及後續行動確認實際問題。</li></ul>
+</section>
+<section class="quiz" aria-labelledby="quiz3">
+<h3 id="quiz3">英文題型練習</h3>
+<details><summary><span class="kind">MC</span>An employee asks a supervisor to change an unfair scheduling process.<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Exit</span><span>B. Voice</span><span>C. Loyalty</span><span>D. Neglect</span></span></summary><div class="answer"><strong>B. Voice.</strong> 透過主動提出建議來改善工作條件。</div></details>
+<details><summary><span class="kind">T/F</span>A worker may have low job satisfaction and strong organizational commitment at the same time.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>True.</strong> 一個人可以不喜歡目前工作條件，仍認同組織目標並希望留下。</div></details>
+<details><summary><span class="kind">MC</span>Which phrase best reflects the behavioral component of an attitude?<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. “It was unfair.”</span><span>B. “I feel frustrated.”</span><span>C. “I plan to request a review.”</span></span></summary><div class="answer"><strong>C.</strong> 行為成分的線索是打算採取的行動。</div></details>
+</section>
+</article>
+<article id="ch4" class="chapter" data-number="4" aria-labelledby="title4">
+<header class="chapter-head">
+  <p class="chapter-meta"><span>CHAPTER 04</span><span>pp. 75–84 · 不含 Exhibit 4-4</span></p>
+  <h2 id="title4">情緒與心情</h2>
+  <p class="chapter-en" lang="en">Emotions and Moods</p>
+  <p>由情感、情緒與心情的區分讀到情緒勞動和情感事件理論，最後讀 p. 84 圖前的情緒智力正文。</p>
+</header>
+<section class="topic" id="affect-vs-mood" tabindex="-1"><h3>情感、情緒與心情</h3><p class="topic-meta"><span lang="en">Exhibit 4-1 · Affect, Emotions &amp; Moods</span><span class="pages">pp. 75–76</span></p>
+<p><strong>Affect（情感）</strong>是各種感受的總稱，包含 <strong>emotions（情緒）</strong>與 <strong>moods（心情）</strong>。<strong>Valence（情感效價）</strong>描述感受偏正向或負向。同一事件引起的情緒可能淡去後留下較持久的心情。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">比較</th><th scope="col">Emotions（情緒）</th><th scope="col">Moods（心情）</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row">來源</th><td>通常有明確事件或對象</td><td>成因常較廣泛、較難指認</td><td></td></tr>
+<tr><th scope="row">典型持續時間</th><td>短暫，數秒或數分鐘</td><td>較持久，數小時到數日</td><td></td></tr>
+<tr><th scope="row">表達</th><td>具體、類型多，常有可辨識的表情</td><td>通常沒有某種明確表情</td><td></td></tr>
+<tr><th scope="row">情境</th><td>剛收到客戶斥責，立刻生氣</td><td>整個下午覺得煩悶，原因難以明確指出</td><td></td></tr></tbody></table></div>
+</section>
+<section class="topic" id="circumplex" tabindex="-1"><h3>正向與負向情感的兩個軸</h3><p class="topic-meta"><span lang="en">Exhibit 4-2 · The Affective Circumplex</span><span class="pages">pp. 76–77</span></p>
+<p><strong>Positive affect（PA，正向情感）</strong>與 <strong>negative affect（NA，負向情感）</strong>是兩個情感維度。低正向情感可以是疲憊或無聊，低負向情感可以是冷靜或放鬆。同時可能感到興奮又緊張，例如決賽開場前，兩種感受都有可能偏高。</p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">圖上區段</th><th scope="col">英中對照</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>High positive affect（高正向情感，右上）</strong></th><td>Alert（警覺）、excited（興奮）、elated（欣喜）、happy（快樂）。</td><td></td></tr>
+<tr><th scope="row"><strong>High negative affect（高負向情感，左上）</strong></th><td>Tense（緊繃）、nervous（緊張）、stressed（有壓力）、upset（心煩）。</td><td></td></tr>
+<tr><th scope="row"><strong>Low positive affect（低正向情感，左下）</strong></th><td>Sad（悲傷）、depressed（低落）、bored（無聊）、fatigued（疲憊）。</td><td></td></tr>
+<tr><th scope="row"><strong>Low negative affect（低負向情感，右下）</strong></th><td>Content（滿足）、serene（安詳）、relaxed（放鬆）、calm（平靜）。</td><td></td></tr></tbody></table></div>
+<aside class="callout"><strong>選項辨識</strong>Calm 的線索是較少緊張或壓力，對應 low negative affect。Bored 的線索是正向活力低，對應 low positive affect。</aside>
+</section>
+<section class="topic" id="emotion-functions" tabindex="-1"><h3>基本情緒、道德情緒與情緒的功能</h3><p class="topic-meta"><span lang="en">Basic &amp; Moral Emotions · Positivity Offset</span><span class="pages">pp. 76–79</span></p>
+<ul><li><strong>Basic emotions（基本情緒）</strong>常見六種是 <strong>anger（憤怒）</strong>、<strong>fear（害怕）</strong>、<strong>sadness（悲傷）</strong>、<strong>happiness（快樂）</strong>、<strong>disgust（厭惡）</strong>與 <strong>surprise（驚訝）</strong>。不同文化的表情、語音表達與解讀仍可能有差異。</li>
+<li><strong>Moral emotions（道德情緒）</strong>由個人對事件的道德判斷引發。例如看到同事作弊可能感到氣憤，自己違反承諾可能感到內疚。群體文化與成長背景會影響判斷。</li>
+<li><strong>Positivity offset（正向偏移）</strong>指缺乏明確刺激時，多數人通常有些微正向心情。</li>
+<li><strong>Function of emotions（情緒的功能）</strong>包括提示我們怎麼理解情境、引導行動與提供人際訊息。在某些情境，負向心情可能有助仔細辨識資訊。正向心情常與工作態度、社交及績效的正向結果有關。</li></ul>
+</section>
+<section class="topic" id="mood-sources" tabindex="-1"><h3>情緒與心情的八個來源</h3><p class="topic-meta"><span lang="en">Sources of Emotions and Moods · Exhibit 4-3</span><span class="pages">pp. 79–82</span></p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">來源</th><th scope="col">核心觀察</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Personality（人格）</strong></th><td>人體驗特定情感的頻率不同。<strong>Affect intensity（情感強度）</strong>是感受到的情緒有多強烈，高強度者的正向與負向經驗都可能更強烈。</td><td></td></tr>
+<tr><th scope="row"><strong>Time of day（一天中的時段）</strong></th><td>課文整理的一般趨勢是正向情感在上午晚些時候達較高水準，晚間逐漸下降。負向情感通常在清晨較低，晚間較高。</td><td></td></tr>
+<tr><th scope="row"><strong>Day of the week（星期）</strong></th><td>美國成人的正向情感通常週五至週日較高，週一較低。多數文化中，週一的負向情感常較高。日本的正向情感有週一高於週五或週六的研究結果。</td><td></td></tr>
+<tr><th scope="row"><strong>Weather（天氣）</strong></th><td>大量研究發現天氣對多數人心情影響很小。<strong>Illusory correlation（錯覺相關）</strong>是把實際無關的現象誤認為有關。壞天氣有時使生產力上升，可能因為少了戶外分心選項。</td><td></td></tr>
+<tr><th scope="row"><strong>Stress（壓力）</strong></th><td>一次重大事件或許使心情惡化。反覆出現的低強度壓力也會累積。</td><td></td></tr>
+<tr><th scope="row"><strong>Sleep（睡眠）</strong></th><td>睡眠不足或品質差可能增加易怒、情緒波動，以及調節與決策困難。</td><td></td></tr>
+<tr><th scope="row"><strong>Exercise（運動）</strong></th><td>通常有助於正向心情與從負向經驗恢復，也可能降低疲勞感。</td><td></td></tr>
+<tr><th scope="row"><strong>Gender（性別）</strong></th><td>情緒表達的平均差異通常小，還受到社會期待、訓練與衡量方式等因素影響。</td><td></td></tr></tbody></table></div>
+<p><strong>Exhibit 4-3 的讀法</strong>｜橫軸是一天中的時間，兩張圖分別用美國 Twitter 貼文裡的正、負向詞彙估計情感。比較 <strong>SAT（週六）</strong>、<strong>MON（週一）</strong>、<strong>THR（週四）</strong>時，要沿著同一張圖的三條線判讀。這組推文圖中，週六白天正向詞比例多高於週一，週一負向詞比例從上午低點往晚間上升。圖上的夜間正向詞回升是這組推文資料的形狀，和課文整理的跨研究日內趨勢要分清楚。</p>
+</section>
+<section class="topic" id="emotional-labor" tabindex="-1"><h3>情緒勞動與兩種演出</h3><p class="topic-meta"><span lang="en">Emotional Labor, Surface Acting &amp; Deep Acting</span><span class="pages">pp. 82–83</span></p>
+<p><strong>Emotional labor（情緒勞動）</strong>是人在工作互動中配合組織要求展現適當情緒。<strong>Display rules（情緒表達規則）</strong>規範什麼表現被期待，會隨工作而變，例如客服維持友善，某些專業角色則強調冷靜中立。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">名詞</th><th scope="col">判斷方式</th><th scope="col">客服情境</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Felt emotions（真實感受）</strong></th><td>當事人心裡實際體驗的情緒。</td><td>我其實很挫折。</td><td></td></tr>
+<tr><th scope="row"><strong>Displayed emotions（展現的情緒）</strong></th><td>工作上被要求呈現的情緒。</td><td>服務時需保持友善。</td><td></td></tr>
+<tr><th scope="row"><strong>Surface acting（表層演出）</strong></th><td>改變外在表情或語氣、隱藏本來的感受。</td><td>仍很生氣，但對客戶擠出笑容。</td><td></td></tr>
+<tr><th scope="row"><strong>Deep acting（深層演出）</strong></th><td>嘗試改變內在真實感受，使之接近工作要求。</td><td>重新理解客人著急的原因，試著感到同理。</td><td></td></tr>
+<tr><th scope="row"><strong>Emotional dissonance（情緒失調）</strong></th><td>實際感受與展現出來的情緒出現落差。</td><td>明明生氣，卻必須一直表現愉快。</td><td></td></tr></tbody></table></div>
+<p>表層演出常與較高壓力、耗竭和較低工作滿意度相關，長期情緒失調也可能與 <strong>burnout（職業倦怠）</strong>和績效下降相關。深層演出在部分研究中與較好的滿意度、績效與服務表現相關。</p>
+</section>
+<section class="topic" id="aet" tabindex="-1"><h3>工作事件如何影響表現？</h3><p class="topic-meta"><span lang="en">Affective Events Theory</span><span class="pages">pp. 83–84</span></p>
+<div class="flow"><b>職場事件</b><span aria-hidden="true">→</span><b>情緒反應</b><span aria-hidden="true">→</span><b>工作態度與行為</b></div>
+<p><strong>Affective events theory（AET，情感事件理論）</strong>描述工作中發生的事件如何引起情緒反應，進而影響工作滿意度與績效。個人的人格和當下心情影響反應強度，反覆的小事件也會累積。</p>
+<p>例如員工反覆在會議被當眾否定，會因事件感到氣餒，之後可能較少發言，並降低對工作的滿意感。能指出「事件 → 情緒 → 態度或行為」的中介順序，就能和只描述外在表情調整的 emotional labor 題目區分。</p>
+</section>
+<section class="topic" id="ei" tabindex="-1"><h3>情緒智力的課文定義</h3><p class="topic-meta"><span lang="en">Emotional Intelligence</span><span class="pages">p. 84 · 圖前正文</span></p>
+<p><strong>Emotional intelligence（EI，情緒智力）</strong>是辨識與管理情緒線索和資訊的能力。p. 84 在圖表前的課文描述三項能力。</p>
+<ul><li><strong>Perceive emotions（辨識情緒）</strong>指察覺自己和他人的情緒。</li>
+<li><strong>Understand emotions（理解情緒）</strong>指解讀情緒反映什麼、可能從何而來。</li>
+<li><strong>Regulate one’s own emotions（調節自己的情緒）</strong>指依情境管理自己的反應。</li></ul>
+<p>課文用主管察覺自己長期挫折與耗竭的案例，說明辨識情緒能幫助及早理解工作及人際關係受影響的原因。這裡是 p. 84 圖表前正文的終點。</p>
+</section>
+<section class="quiz" aria-labelledby="quiz4">
+<h3 id="quiz4">英文題型練習</h3>
+<details><summary><span class="kind">MC</span>A clerk remains angry but smiles because the job requires it.<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Deep acting</span><span>B. Surface acting</span><span>C. Positivity offset</span><span>D. Affective events theory</span></span></summary><div class="answer"><strong>B. Surface acting.</strong> 變動的是表達，內心仍生氣。內外情緒差異也屬於 emotional dissonance。</div></details>
+<details><summary><span class="kind">T/F</span>Low negative affect includes calmness and relaxation.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>True.</strong> 平靜與放鬆是低 NA 的例子。低 PA 可見於無聊與疲憊。</div></details>
+<details><summary><span class="kind">T/F</span>Under AET, minor workplace events can matter because their emotional effects can accumulate.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>True.</strong> AET 強調情緒反應可把工作事件連到滿意度與行為。</div></details>
+</section>
+</article>
+<article id="ch9" class="chapter" data-number="9" aria-labelledby="title9">
+<header class="chapter-head">
+  <p class="chapter-meta"><span>CHAPTER 09</span><span>pp. 163–181</span></p>
+  <h2 id="title9">群體行為的基礎</h2>
+  <p class="chapter-en" lang="en">Foundations of Group Behavior</p>
+  <p>先看群體如何形成、如何發展，再用六個屬性解釋群體行為，最後比較決策方法。</p>
+</header>
+<section class="topic" id="groups" tabindex="-1"><h3>什麼情況算一個群體？</h3><p class="topic-meta"><span lang="en">Groups, Social Identity, Ingroups &amp; Outgroups</span><span class="pages">pp. 163–165</span></p>
+<p><strong>Group（群體）</strong>指兩人以上，彼此互動且相互依賴，為某種目的聚在一起。一群同時在圖書館的人只是共處，互相配合完成小組作業的同學則符合群體的要素。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">分類</th><th scope="col">形成方式</th><th scope="col">例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Formal group（正式群體）</strong></th><td>組織結構安排，成員有明確的工作分派與目標。</td><td>航班機組、公司指定專案組。</td><td></td></tr>
+<tr><th scope="row"><strong>Informal group（非正式群體）</strong></th><td>為社交需求或共同興趣自然形成。</td><td>不同部門的同仁自發約午餐。</td><td></td></tr></tbody></table></div>
+<p><strong>Social identity theory（社會認同理論）</strong>解釋人何時、為何用群體成員身分定義自己。當團體成敗牽動自尊時，群體獲勝會令人驕傲，受到威脅則可能帶來防衛反應。<strong>Relational identification（關係認同）</strong>源自與特定他人的角色關係，<strong>collective identification（集體認同）</strong>則源自團體的整體特徵。</p>
+<ul><li><strong>Ingroup（內團體）</strong>是認為「我們屬於這裡」的群體。<strong>Ingroup favoritism（內團體偏愛）</strong>指更傾向把信任或資源給自己人，可能形成不公平待遇。</li>
+<li><strong>Outgroup（外團體）</strong>是自己未歸屬的群體。把外團體成員想成「他們都一樣」，是忽略對方成員間差異的常見表現。</li></ul>
+</section>
+<section class="topic" id="equilibrium" tabindex="-1"><h3>有截止日期的群體如何變化？</h3><p class="topic-meta"><span lang="en">Exhibit 9-1 · Punctuated Equilibrium Model</span><span class="pages">pp. 165–166</span></p>
+<p><strong>Punctuated equilibrium model（間斷平衡模型）</strong>描述有明確期限的臨時任務群體。時間軸起點 <strong>A</strong> 是第一次會議，終點 <strong>B</strong> 是期限。轉折往往在 <strong>(A + B) / 2</strong>，也就是用完一半的可用時間。</p>
+<ol><li><strong>First meeting（首次會議）</strong>定下方向與工作做法。</li>
+<li><strong>Phase 1 inertia（第一階段慣性）</strong>延續原路線，較少重新檢討。</li>
+<li><strong>Midpoint transition（時間中點轉折）</strong>像鬧鐘，團隊察覺剩餘時間有限。</li>
+<li><strong>Major changes（重大改變）</strong>集中改方向、工作方法或優先順序。</li>
+<li><strong>Phase 2 inertia（第二階段慣性）</strong>沿新方向執行修正版計畫。</li>
+<li><strong>Final burst（最後衝刺）</strong>在最後一次會議或期限前加速完成。</li></ol>
+<aside class="callout"><strong>用時間算轉折</strong>一個期限 20 天的專案，中點約是第 10 天。題幹談 temporary groups 和 finite deadlines 時，優先想到本模型。課文另提 forming（形成）、storming（衝突）、norming（規範形成）與 performing（運作）等替代階段，可出現在模型的不同時期。</aside>
+</section>
+<section class="topic" id="roles" tabindex="-1"><h3>角色由自己還是別人定義？</h3><p class="topic-meta"><span lang="en">Group Property 1 · Roles</span><span class="pages">pp. 166–168</span></p>
+<p><strong>Role（角色）</strong>是人占據某個群體位置時，別人期待的一套行為模式。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">名詞</th><th scope="col">判斷問題</th><th scope="col">例子</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Role perception（角色知覺）</strong></th><td>我覺得自己該怎麼做？</td><td>組長覺得應該先讓每個人分享想法。</td><td></td></tr>
+<tr><th scope="row"><strong>Role expectations（角色期望）</strong></th><td>別人覺得我該怎麼做？</td><td>組員期待組長直接分派任務。</td><td></td></tr>
+<tr><th scope="row"><strong>Psychological contract（心理契約）</strong></th><td>員工及雇主有哪些未寫明的相互期待？</td><td>員工期待可獲公平回饋與發展，雇主期待員工履行職責及維持良好態度。</td><td></td></tr>
+<tr><th scope="row"><strong>Role conflict（角色衝突）</strong></th><td>同時存在的角色要求彼此衝突嗎？</td><td>主管被要求深入培訓新人，同時必須在一週內完成兩個案子。</td><td></td></tr>
+<tr><th scope="row"><strong>Interrole conflict（角色間衝突）</strong></th><td>壓力是否來自我所屬的不同群體？</td><td>工作團隊要求加班，家人期待同時間一起照顧病人。</td><td></td></tr></tbody></table></div>
+<p>心理契約落空可能影響員工滿意、績效與留任，期待獲得履行則有助員工認同組織並做出 OCB。</p>
+</section>
+<section class="topic" id="norms" tabindex="-1"><h3>群體如何讓成員跟著做？</h3><p class="topic-meta"><span lang="en">Group Property 2 · Norms, Conformity &amp; Exhibit 9-2</span><span class="pages">pp. 168–172</span></p>
+<p><strong>Norms（規範）</strong>是群體成員共享且接受的行為標準，可以明文寫出，也可能靠默契維持。它能形塑情緒表達、工作速度、出席習慣及與他人互動的方式。</p>
+<ul><li><strong>Conformity（從眾）</strong>指調整行為來符合群體規範。<strong>Reference groups（參考群體）</strong>是你已屬於或想加入、也重視其成員評價的群體，因此其中的規範較容易影響你。</li>
+<li><strong>Asch’s study（Asch 從眾實驗，Exhibit 9-2）</strong>用一張卡的 X 線與另一張卡的三條線做比較。當研究同夥先一致說出明顯錯誤的答案，真正受試者有時也跟著答錯。課本報告約 <strong>75% 至少出現一次從眾</strong>，而 <strong>平均有從眾者約 37% 的回答答錯</strong>。這兩個比例的分母不同。</li>
+<li><strong>Hawthorne Studies（霍桑研究）</strong>在照明與電話組裝實驗裡發現，獲得關注可能影響產出。接線室即使有金錢誘因，工人仍依群體對「公平產量」的規範限制產出。成員會用團體壓力約束過快與過慢的同事。</li>
+<li><strong>Positive norms（正向規範）</strong>可使資訊分享、慷慨或社會責任行為延續。<strong>Negative norms（負向規範）</strong>可讓缺勤、怠工或其他偏差行為變得常見。文化也會影響成員如何訂定和執行規範。</li></ul>
+<p><strong>Deviant workplace behavior（職場偏差行為）</strong>指自願違反重要組織規範，並威脅組織或成員福祉的行為。課本與 Ch 3 的 CWB 相連。</p>
+<div class="table-scroll"><table data-cols="3"><thead><tr><th scope="col">Exhibit 9-3 分類</th><th scope="col">課本列舉</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>Production（生產偏差）</strong></th><td>提早離開、蓄意拖慢、浪費資源。</td><td></td></tr>
+<tr><th scope="row"><strong>Property（財產偏差）</strong></th><td>破壞設備、虛報工時、從組織偷竊。</td><td></td></tr>
+<tr><th scope="row"><strong>Political（政治偏差）</strong></th><td>偏袒、散播流言、把責任推給同事。</td><td></td></tr>
+<tr><th scope="row"><strong>Personal aggression（人身攻擊）</strong></th><td>性騷擾、言語虐待、偷同事的東西。</td><td></td></tr></tbody></table></div>
+<aside class="callout"><strong>偷竊題要看對象</strong>Exhibit 9-3 把偷組織物品列入 property，把偷同事物品列入 personal aggression。</aside>
+</section>
+<section class="topic" id="status-size" tabindex="-1"><h3>地位、規模與社會惰化</h3><p class="topic-meta"><span lang="en">Group Properties 3 &amp; 4 · Status and Size</span><span class="pages">pp. 172–174</span></p>
+<p><strong>Status（地位）</strong>是由他人賦予個人或群體的社會排名。<strong>Status characteristics theory（地位特徵理論）</strong>解釋群體階序如何由成員特徵形成，來源包括對他人的<strong>權力</strong>、對群體目標的<strong>貢獻能力</strong>，以及群體重視的<strong>個人特徵</strong>。</p>
+<ul><li>高地位者較能抵抗從眾壓力。低地位者較少發言時，群體可能漏掉他們的資訊。</li>
+<li><strong>Status inequity（地位不公平）</strong>會引發不滿或修正階序的行動。<strong>Stigma by association（連帶污名）</strong>指與受污名者接觸便遭到負面評價。群體本身也有地位，內團體偏愛有時會被用來提升群體聲望。</li>
+<li><strong>Group size（群體規模）</strong>的適合大小取決於任務。大群體往往有更多資訊來源，適合廣泛蒐集觀點。小群體較易協調，較適合把資訊轉成行動。</li>
+<li><strong>Social loafing（社會惰化）</strong>指和獨自工作相比，個人在集體工作時投入較少努力。當個別貢獻難以辨認、責任分散或懷疑別人在偷懶時，較容易出現。可用共同目標、同儕評估、辨識各人貢獻、適當分配獎酬、選擇願合作的成員與群際競賽改善。跨文化研究中較常出現在偏個人主義的文化。</li></ul>
+</section>
+<section class="topic" id="cohesion" tabindex="-1"><h3>凝聚力越高，產量一定越高嗎？</h3><p class="topic-meta"><span lang="en">Group Property 5 · Exhibit 9-4</span><span class="pages">pp. 174–175</span></p>
+<p><strong>Cohesiveness（凝聚力）</strong>是讓成員願意一起工作並留在群體的連結。它會放大群體對 <strong>performance norms（績效規範）</strong>的遵循程度，而規範可能鼓勵高品質，也可能壓低產出。</p>
+<div class="table-scroll"><table data-cols="4"><thead><tr><th scope="col">績效規範 ＼ 凝聚力</th><th scope="col">High（高凝聚力）</th><th scope="col">Low（低凝聚力）</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row"><strong>High（高績效規範）</strong></th><td><strong>High productivity（高生產力）</strong></td><td>Moderate productivity（中生產力）</td><td></td></tr>
+<tr><th scope="row"><strong>Low（低績效規範）</strong></th><td><strong>Low productivity（低生產力）</strong></td><td>Moderate to low productivity（中低生產力）</td><td></td></tr></tbody></table></div>
+<p>例如感情好的團隊若默契是「別做太快，免得標準被提高」，反而會一致限制產量。提升凝聚力的課本做法包括縮小人數、認同共同目標、增加相處時間、提升群體地位或成員資格的價值、群際競爭、群體獎酬與空間隔離。</p>
+</section>
+<section class="topic" id="group-diversity" tabindex="-1"><h3>多元差異何時會形成斷層？</h3><p class="topic-meta"><span lang="en">Group Property 6 · Diversity &amp; Faultlines</span><span class="pages">pp. 175–177</span></p>
+<p><strong>Diversity（多元化）</strong>是成員相似與相異的程度。實際多元與成員感受到的多元只呈有限相關，工作結果也取決於大家如何看待和運用差異。</p>
+<ul><li><strong>Surface-level diversity（表層多元）</strong>可能提高初期衝突。<strong>Deep-level diversity（深層多元）</strong>例如價值、看法與信任程度差異，可能使持續合作較具挑戰。</li>
+<li><strong>Functional diversity（功能多元）</strong>例如工程、設計和市場技能互補，若能分享資訊與協作，有助創意或績效。</li>
+<li><strong>Faultlines（斷層線）</strong>是多項特徵沿同一界線重疊，讓成員覺得自己被分為次群體。例如「資深工程師都在 A 地、資淺設計師都在 B 地」讓年資、專業與地點同時切割成兩派。把任務分配做成交叉組合，配合共同目標與開放規範，有助弱化界線。斷層可能造成信任降低和更多群際衝突，在某些重成果的脈絡也可能運用次群體的專業差異。</li></ul>
+</section>
+<section class="topic" id="group-choices" tabindex="-1"><h3>群體決策的優點與風險</h3><p class="topic-meta"><span lang="en">Groupthink &amp; Groupshift</span><span class="pages">pp. 177–179</span></p>
+<ul><li>群體決策通常提供較完整的資訊、多元觀點與方案接受度。代價是花更多時間、可能出現從眾、有少數人主導，以及責任不清。</li>
+<li><strong>Effectiveness（效能）</strong>可看正確性、創意或接受度。群體一般比平均成員更準確，但最準確的個人通常仍占優勢。若以速度看，個人通常較快。<strong>Efficiency（效率）</strong>可看花了多少人時，群體通常較耗時。</li>
+<li><strong>Groupthink（團體迷思）</strong>指求一致的壓力蓋過客觀評估，讓少數或不受歡迎的觀點被壓下。主持人中立、指定 <strong>devil’s advocate（反方質疑者）</strong>與先討論風險可減輕這個問題。</li>
+<li><strong>Groupshift／Group polarization（群體移轉／群體極化）</strong>指討論後，群體的決定比成員原來傾向更極端，可能更冒險也可能更保守。例如原本傾向保守的人討論後一致支持更嚴格的支出限制。</li></ul>
+<aside class="callout"><strong>對照關鍵字</strong>「不敢質疑，因此沒評估替代方案」指向 groupthink。「討論後，原本的立場變得更極端」指向 groupshift。</aside>
+</section>
+<section class="topic" id="decision-techniques" tabindex="-1"><h3>三種群體決策技術</h3><p class="topic-meta"><span lang="en">Exhibit 9-5 · Evaluating Group Effectiveness</span><span class="pages">pp. 179–181</span></p>
+<ul><li><strong>Interacting group（互動群體）</strong>透過成員直接交流形成決策。討論者能即時回應，也可能受到發言地位及從眾壓力影響。</li>
+<li><strong>Brainstorming（腦力激盪）</strong>以大量提出構想、暫緩批評為原則。成員必須輪流說話時，<strong>production blocking（產出阻塞）</strong>可能使部分想法被忘掉或無法提出。</li>
+<li><strong>Nominal group technique（NGT，名目群體法）</strong>依序為<strong>個別靜默寫想法 → 輪流提出並記錄 → 討論釐清與評估 → 個別靜默排名 → 以彙總排名決定</strong>。形式上仍開會，但保留了獨立提出與評選的步驟。</li></ul>
+<div class="table-scroll"><table data-cols="5"><thead><tr><th scope="col">Exhibit 9-5 評估構面</th><th scope="col">Interacting</th><th scope="col">Brainstorming</th><th scope="col">Nominal</th><th scope="col"></th></tr></thead><tbody><tr><th scope="row">點子的數量與品質</th><td>低</td><td>中</td><td>高</td><td></td></tr>
+<tr><th scope="row">社會壓力</th><td>高</td><td>低</td><td>中</td><td></td></tr>
+<tr><th scope="row">金錢成本</th><td>低</td><td>低</td><td>低</td><td></td></tr>
+<tr><th scope="row">速度</th><td>中</td><td>中</td><td>中</td><td></td></tr>
+<tr><th scope="row">任務導向</th><td>低</td><td>高</td><td>高</td><td></td></tr>
+<tr><th scope="row">人際衝突可能性</th><td>高</td><td>低</td><td>中</td><td></td></tr>
+<tr><th scope="row">對方案的承諾</th><td>高</td><td>不適用</td><td>中</td><td></td></tr>
+<tr><th scope="row">發展群體凝聚力</th><td>高</td><td>高</td><td>中</td><td></td></tr></tbody></table></div>
+</section>
+<section class="quiz" aria-labelledby="quiz9">
+<h3 id="quiz9">英文題型練習</h3>
+<details><summary><span class="kind">MC</span>When does a temporary group typically shift direction under the punctuated equilibrium model?<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. At its first meeting</span><span>B. At the midpoint of its allotted time</span><span>C. As soon as conflict emerges</span><span>D. After the deadline</span></span></summary><div class="answer"><strong>B.</strong> 轉折點是總可用時間的一半。</div></details>
+<details><summary><span class="kind">T/F</span>High cohesiveness produces high productivity even when performance norms are low.<span class="answer-hint">展開解析</span></summary><div class="answer"><strong>False.</strong> Exhibit 9-4 的「高凝聚力 × 低績效規範」是低生產力。</div></details>
+<details><summary><span class="kind">MC</span>Which technique starts with silent individual idea generation and ends with independent ranking?<span class="answer-hint">展開解析</span><span class="quiz-choices"><span>A. Interacting group</span><span>B. Brainstorming</span><span>C. Nominal group technique</span><span>D. Group polarization</span></span></summary><div class="answer"><strong>C. Nominal group technique.</strong> 「先各自寫、最後各自排序」是辨識 NGT 的兩個線索。</div></details>
+</section>
+</article>
+    <section id="review" aria-labelledby="review-title">
+      <header class="review-head">
+        <h2 id="review-title">考前快查</h2>
+        <p>點選容易混淆的觀念，跳回對應的小節與例子。</p>
+      </header>
+      <div class="review-cards"><a href="#managers"><b>升遷成功 vs. 管理有效</b><span>升遷速度看 networking，績效及部屬滿意與承諾看 communication。</span></a>
+<a href="#ob-model"><b>三種類型 × 三個層次</b><span>Group roles 屬於群體投入，communication 是群體過程，group cohesion 是群體結果。</span></a>
+<a href="#discrimination"><b>刻板印象威脅 vs. 不公平歧視</b><span>害怕印證群體偏見是 stereotype threat，依刻板印象給予不公平待遇是 unfair discrimination。</span></a>
+<a href="#intellectual"><b>歸納 vs. 演繹</b><span>由具體觀察找一般規律是 inductive，由既定前提推出結論是 deductive。</span></a>
+<a href="#job-attitudes"><b>工作投入 vs. 組織承諾</b><span>Job involvement 看工作與自我價值，organizational commitment 看對組織的認同與留任意願。</span></a>
+<a href="#evln"><b>EVLN 四種反應</b><span>Voice 主動改善，exit 主動離開，loyalty 被動樂觀等待，neglect 被動放任惡化。</span></a>
+<a href="#emotional-labor"><b>表層演出 vs. 深層演出</b><span>Surface acting 改外在表達，deep acting 試著改內在感受。</span></a>
+<a href="#aet"><b>AET 的解題順序</b><span>工作中發生什麼事 → 引起什麼情緒 → 影響哪些態度或行為。</span></a>
+<a href="#cohesion"><b>凝聚力 × 績效規範</b><span>高凝聚力加強對規範的遵守。規範要求低時，尤其容易形成低產量。</span></a>
+<a href="#group-choices"><b>團體迷思 vs. 群體極化</b><span>Groupthink 壓下不同意見，groupshift 把原本的傾向推向更極端。</span></a>
+<a href="#equilibrium"><b>間斷平衡的轉折點</b><span>臨時群體用完一半的可用時間，檢討並調整方向。</span></a>
+<a href="#decision-techniques"><b>腦力激盪 vs. 名目群體法</b><span>Brainstorming 暫緩批評，NGT 先個別寫，再共同討論，最後獨立排名。</span></a></div>
+    </section>
+    <footer class="sources">
+      <h2>資料依據</h2>
+      <ul>
+        <li>Robbins, S. P., &amp; Judge, T. A. (2022). <cite>Essentials of Organizational Behavior</cite> (15th ed., Global Edition). Pearson。頁碼採課本印刷頁碼，對應附件《課本(4).pdf》。</li>
+        <li>參考《OB_1207_小考範圍_課本地毯式重點筆記_Ch1-4與Ch9(2).pdf》的整理架構，內容與圖表以課本為準。</li>
+        <li>英文練習是依《期中(2).pdf》的 True/False 與 Multiple Choice 題型另外編寫。</li>
+      </ul>
+    </footer>
+  </main>
+</div>
+
+<a class="top-button" href="#top" hidden>↑ 回頂端</a>
+<dialog id="search-dialog" aria-label="搜尋筆記">
+  <div class="dialog-head">
+    <input type="search" id="query" placeholder="輸入名詞或圖表編號…" aria-label="中英文關鍵字" autocomplete="off">
+    <button class="close" id="close-search" type="button">關閉</button>
+  </div>
+  <p id="result-info" class="result-info" aria-live="polite"></p>
+  <ul id="results" class="result-list"></ul>
+</dialog>
+<script>(() => {
+  const searchButton = document.getElementById('open-search');
+  const dialog = document.getElementById('search-dialog');
+  const query = document.getElementById('query');
+  const results = document.getElementById('results');
+  const resultInfo = document.getElementById('result-info');
+  const chapterSections = [...document.querySelectorAll('main > .chapter, #review')];
+  const topics = [...document.querySelectorAll('.topic')];
+  const chapterLinks = [...document.querySelectorAll('[data-chapter-link]')];
+  const topicNav = document.getElementById('topic-nav');
+  const topicList = topicNav.querySelector('ul');
+  const progress = document.querySelector('.reading-progress div');
+  const backToTop = document.querySelector('.top-button');
+  const header = document.querySelector('.site-top');
+  const scroller = document.scrollingElement;
+  const tables = [...document.querySelectorAll('.table-scroll')];
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  const blockSelector = ':scope > p:not(.topic-meta), :scope > ul > li, :scope > ol > li, :scope > .callout, tbody tr';
+  let lastChapter;
+  let activeTopic;
+  let queued = false;
+  let marked;
+  let markTimer;
+  let printStates = [];
+
+  const index = topics.map(topic => {
+    const title = topic.querySelector('h3').textContent;
+    const chapter = topic.closest('.chapter').dataset.number;
+    const meta = topic.querySelector('.topic-meta').textContent;
+    const blocks = [...topic.querySelectorAll(blockSelector)].map(element => {
+      const value = element.matches('tr')
+        ? [...element.cells].map(cell => cell.textContent).join(' · ')
+        : element.textContent;
+      return { node: element, value, normalized: normalize(value) };
+    });
+    return {
+      id: topic.id, node: topic, chapter, title, meta, blocks,
+      heading: normalize(title + ' ' + meta)
+    };
+  });
+
+  function setCurrent(link, isCurrent, value) {
+    if (isCurrent) link.setAttribute('aria-current', value);
+    else link.removeAttribute('aria-current');
+  }
+
+  function updateChapter(chapter) {
+    lastChapter = chapter;
+    const currentId = chapter?.id;
+    for (const link of chapterLinks) {
+      setCurrent(link, link.hash === '#' + currentId, 'location');
+    }
+    topicList.replaceChildren();
+    activeTopic = undefined;
+    const activeTopics = topics.filter(topic => topic.closest('.chapter') === chapter);
+    topicNav.hidden = activeTopics.length === 0;
+    for (const topic of activeTopics) {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'topic-link';
+      link.href = '#' + topic.id;
+      link.textContent = topic.querySelector('h3').textContent;
+      listItem.append(link);
+      topicList.append(listItem);
+    }
+    const activeMobile = document.querySelector('.mobile-nav a[aria-current]');
+    if (activeMobile) {
+      const strip = activeMobile.parentElement;
+      const { left, right } = activeMobile.getBoundingClientRect();
+      const bounds = strip.getBoundingClientRect();
+      if (left < bounds.left || right > bounds.right) {
+        strip.scrollLeft += left - bounds.left - 14;
+      }
+    }
+  }
+
+  function updateScroll() {
+    queued = false;
+    const line = header.clientHeight + 64;
+    const chapter = chapterSections.findLast(section => section.getBoundingClientRect().top <= line);
+    const onChapter = chapter ?? (window.scrollY > 12 ? chapterSections[0] : undefined);
+    if (lastChapter !== onChapter) updateChapter(onChapter);
+    if (onChapter?.matches('.chapter')) {
+      const current = topics.findLast(topic =>
+        topic.closest('.chapter') === onChapter && topic.getBoundingClientRect().top <= line);
+      if (activeTopic !== current) {
+        activeTopic = current;
+        for (const link of topicList.querySelectorAll('a')) {
+          setCurrent(link, link.hash === '#' + current?.id, 'location');
+        }
+      }
+    }
+    const total = scroller.scrollHeight - scroller.clientHeight;
+    const ratio = total > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / total)) : 0;
+    progress.style.transform = 'scaleX(' + ratio + ')';
+    backToTop.hidden = window.scrollY < 650;
+  }
+
+  function scheduleScroll() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }
+
+  function syncTables() {
+    for (const table of tables) {
+      if (table.scrollWidth > table.clientWidth + 1) {
+        table.tabIndex = 0;
+        table.setAttribute('role', 'region');
+        table.setAttribute('aria-label', '可橫向捲動的比較表');
+      } else {
+        table.removeAttribute('tabindex');
+        table.removeAttribute('role');
+        table.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  function excerpt(value, phrase) {
+    const spot = normalize(value).indexOf(phrase);
+    const start = Math.max(0, spot - 19);
+    const end = Math.min(value.length, Math.max(start + 96, spot + phrase.length + 33));
+    return (start > 0 ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
+  }
+
+  function renderSearch() {
+    const phrase = normalize(query.value);
+    results.replaceChildren();
+    if (!phrase) {
+      resultInfo.textContent = '可搜中文、英文、縮寫或圖表編號，例如「認知失調」、「cohesiveness」、「Exhibit 1-3」。';
+      return;
+    }
+    const matches = [];
+    for (const entry of index) {
+      const found = entry.blocks.find(block => block.normalized.includes(phrase));
+      const headingMatch = entry.heading.includes(phrase);
+      if (headingMatch || found) matches.push({ entry, found, headingMatch });
+    }
+    matches.sort((a, b) => Number(b.headingMatch) - Number(a.headingMatch));
+    resultInfo.textContent = matches.length ? '找到 ' + matches.length + ' 個小節' : '找不到符合的小節。可試著縮短關鍵字。';
+    for (const { entry, found, headingMatch } of matches) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const title = document.createElement('strong');
+      const description = document.createElement('span');
+      link.href = '#' + entry.id;
+      title.textContent = 'Ch ' + entry.chapter + ' · ' + entry.title;
+      description.textContent = found ? excerpt(found.value, phrase) : entry.meta;
+      link.append(title, description);
+      item.append(link);
+      results.append(item);
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        dialog.close();
+        const target = headingMatch ? entry.node : found.node;
+        history.pushState(null, '', '#' + entry.id);
+        target.scrollIntoView({ block: 'start' });
+        entry.node.focus({ preventScroll: true });
+        marked?.classList.remove('search-hit');
+        clearTimeout(markTimer);
+        marked = target;
+        marked.classList.add('search-hit');
+        markTimer = setTimeout(() => marked?.classList.remove('search-hit'), 3500);
+      });
+    }
+  }
+
+  function openSearch() {
+    if (dialog.open) return;
+    dialog.showModal();
+    renderSearch();
+    query.focus();
+    query.select();
+  }
+
+  searchButton.hidden = false;
+  searchButton.addEventListener('click', openSearch);
+  document.getElementById('close-search').addEventListener('click', () => dialog.close());
+  query.addEventListener('input', renderSearch);
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    const links = [...results.querySelectorAll('a')];
+    if (!links.length) return;
+    const at = links.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      links[(at + 1) % links.length].focus();
+    } else if (event.key === 'ArrowUp' && at >= 0) {
+      event.preventDefault();
+      (links[at - 1] ?? query).focus();
+    } else if (event.key === 'Enter' && document.activeElement === query) {
+      event.preventDefault();
+      links[0].click();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    const typing = event.target instanceof HTMLElement &&
+      (event.target.matches('input, textarea, select') || event.target.isContentEditable);
+    if (shortcut || (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey)) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  document.querySelectorAll('.quiz details').forEach(question => {
+    question.addEventListener('toggle', scheduleScroll);
+  });
+  window.addEventListener('beforeprint', () => {
+    printStates = [...document.querySelectorAll('.quiz details')].map(question => [question, question.open]);
+    for (const [question] of printStates) question.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const [question, wasOpen] of printStates) question.open = wasOpen;
+    printStates = [];
+  });
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    syncTables();
+    scheduleScroll();
+  });
+  syncTables();
+  scheduleScroll();
+})();
+</script>
+</body>
+</html>

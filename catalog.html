@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="課程筆記目錄，依資料夾瀏覽並開啟 HTML 筆記。">
+  <title>我的筆記｜課程目錄</title>
+  <style>
+    :root { color-scheme: light; font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f5f1; color: #23312b; line-height: 1.6; }
+    a { color: #175b49; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #226d57; outline-offset: 3px; }
+    header { background: #173b32; color: #f8f7ee; padding: 3.5rem max(1.25rem, calc((100vw - 62rem) / 2)); }
+    header p { margin: .35rem 0 0; color: #d8e5db; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+    main { width: min(62rem, calc(100% - 2.5rem)); margin: 2rem auto 4rem; }
+    .folder { margin: 1rem 0; padding: 1.25rem 1.5rem; background: white; border: 1px solid #dce4da; border-radius: 12px; }
+    .folder h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
+    .folder ul { margin: 0; padding-left: 1.35rem; }
+    .folder li { padding: .35rem 0; }
+    .folder a { font-weight: 650; }
+    @media (max-width: 600px) { header { padding-block: 2.5rem; } .folder { padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>我的筆記</h1>
+    <p>選擇資料夾中的筆記，開啟完整頁面。</p>
+  </header>
+  <main id="content">
+    <!-- CATALOG_START -->
+    <section class="folder"><h2>大三 / OB</h2><ul>
+        <li><a href="%E5%A4%A7%E4%B8%89/OB/OB_Quiz_Study_Notes.html">組織行為｜12/07 小考筆記</a></li>
+    </ul></section>
+    <!-- CATALOG_END -->
+  </main>
+</body>
+</html>
