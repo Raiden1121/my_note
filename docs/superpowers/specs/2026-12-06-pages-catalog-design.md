@@ -10,7 +10,8 @@
 
 ## 範圍與限制
 
-- 列出所有非隱藏內容資料夾及根目錄的 `.html` 筆記；排除入口 `index.html`、目錄 `catalog.html` 與工具、測試、文件目錄。
+- 列出所有非隱藏內容資料夾及根目錄的 `.html` 筆記；僅排除根目錄入口 `index.html`、目錄 `catalog.html` 與根目錄的工具、測試、文件資料夾。
+- 發布內容資料夾的資源檔，以及根目錄常見的網頁資源檔。
 - 用 HTML `<title>` 當顯示文字，缺少標題時用檔名；路徑需支援中文與巢狀資料夾。
 - 根目錄以 `index.html` 導向 `catalog.html`；原筆記內容與路徑保持原樣。
 - GitHub Pages 網站是公開的，來源為 repository 的 `main` 分支 GitHub Actions。

@@ -9,7 +9,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-EXCLUDED_DIRS = {"_site", "docs", "scripts", "tests", "node_modules", "vendor", "__pycache__"}
+EXCLUDED_TOP_LEVEL = {"_site", "docs", "scripts", "tests", "node_modules", "vendor"}
+ROOT_ASSETS = {".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".pdf"}
 CATALOG_START = "<!-- CATALOG_START -->"
 CATALOG_END = "<!-- CATALOG_END -->"
 
@@ -45,9 +46,11 @@ def public_files(root: Path, output: Path) -> list[Path]:
         if not path.is_file() or path.is_symlink() or path.is_relative_to(output):
             continue
         relative = path.relative_to(root)
-        if any(part.startswith(".") or part in EXCLUDED_DIRS for part in relative.parts):
+        if any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
             continue
-        if len(relative.parts) == 1 and relative.suffix.lower() != ".html":
+        if relative.parts[0] in EXCLUDED_TOP_LEVEL:
+            continue
+        if len(relative.parts) == 1 and relative.suffix.lower() not in ROOT_ASSETS:
             continue
         files.append(relative)
     return sorted(files, key=lambda item: item.as_posix().casefold())
@@ -81,14 +84,14 @@ def render_catalog(template: str, notes: list[tuple[Path, str]]) -> str:
 def build_site(root: Path, output: Path) -> None:
     root = root.resolve()
     output = output.resolve()
-    if root == output:
-        raise ValueError("output must be separate from source")
+    if root.is_relative_to(output) or (output.is_relative_to(root) and output != root / "_site"):
+        raise ValueError("output must be a separate directory or the source _site directory")
 
     files = public_files(root, output)
     notes = [
         (relative, note_title(root / relative))
         for relative in files
-        if relative.suffix.lower() == ".html" and relative.name not in {"catalog.html", "index.html"}
+        if relative.suffix.lower() == ".html" and relative not in {Path("catalog.html"), Path("index.html")}
     ]
     template = (root / "catalog.html").read_text(encoding="utf-8")
 

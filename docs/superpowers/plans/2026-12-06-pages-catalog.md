@@ -24,6 +24,7 @@
 - New HTML files appear without manually editing `catalog.html` after a push.
 - Hidden and technical files do not appear in the public artifact.
 - The root URL reaches the catalog and catalog links remain relative to the repository subpath.
+- The builder rejects an output directory that contains or replaces its source.
 
 ---
 
@@ -33,9 +34,9 @@
 
 **Interfaces:** `build_site(root: Path, output: Path) -> None` scans source and writes a deployable site.
 
-- [ ] Write an integration test for title extraction, grouping, escaping, URL encoding, copied files, and exclusions.
-- [ ] Run `python3 -m unittest discover -s tests -v` and see the feature fail.
-- [ ] Implement the builder and run the same command until it passes.
+- [x] Write an integration test for title extraction, grouping, escaping, URL encoding, copied files, and exclusions.
+- [x] Run `python3 -m unittest discover -s tests -v` and see the feature fail.
+- [x] Implement the builder and run the same command until it passes.
 
 ### Task 2: Static entry and deploy workflow
 
@@ -43,14 +44,14 @@
 
 **Interfaces:** Workflow runs `python3 scripts/build_site.py` and deploys `_site`.
 
-- [ ] Add the catalog template and root redirect, using only relative links.
-- [ ] Add the Actions Pages build/deploy workflow and ignore `_site`.
-- [ ] Run the builder, check links against copied files, and inspect the catalog in a browser.
+- [x] Add the catalog template and root redirect, using only relative links.
+- [x] Add the Actions Pages build/deploy workflow and ignore `_site`.
+- [x] Run the builder, check links against copied files, and inspect the catalog in a browser.
 
 ### Task 3: Repository and live verification
 
 **Files:** Existing source files and documentation are committed; no generated `_site` files are committed.
 
-- [ ] Review `git status` and the content to be published.
-- [ ] Commit on `main`, add `origin`, and push to `Raiden1121/my_note`.
-- [ ] Set Pages source to GitHub Actions and verify the workflow plus live root, catalog, and note URLs.
+- [x] Review `git status` and the content to be published.
+- [x] Commit on `main`, add `origin`, and push to `Raiden1121/my_note`.
+- [x] Set Pages source to GitHub Actions and verify the workflow plus live root, catalog, and note URLs.

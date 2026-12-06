@@ -64,6 +64,28 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("第二篇", catalog)
         self.assertTrue((self.output / "大三/OB/第二篇.html").is_file())
 
+    def test_nested_index_pages_and_root_assets_are_published(self):
+        self.write("大三/docs/index.html", "<title>課程首頁</title>")
+        self.write("大三/OB/catalog.html", "<title>OB 清單</title>")
+        self.write("styles.css", "body { color: green; }")
+
+        build_site(self.root, self.output)
+
+        catalog = (self.output / "catalog.html").read_text(encoding="utf-8")
+        self.assertIn("課程首頁", catalog)
+        self.assertIn("OB 清單", catalog)
+        self.assertTrue((self.output / "大三/docs/index.html").is_file())
+        self.assertTrue((self.output / "大三/OB/catalog.html").is_file())
+        self.assertTrue((self.output / "styles.css").is_file())
+
+    def test_build_refuses_an_output_that_contains_the_source(self):
+        self.write("大三/筆記.html", "<title>筆記</title>")
+
+        with self.assertRaises(ValueError):
+            build_site(self.root, self.root.parent)
+
+        self.assertTrue((self.root / "大三/筆記.html").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
